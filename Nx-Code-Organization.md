@@ -217,7 +217,7 @@ Most app-specific libraries can be categorized in the following way:
 
 In the example above, the following libraries are app-specific:
 
-```
+```console
   libs/
 
     stores/
@@ -269,7 +269,7 @@ Ideally, most of our app-specific libraries are feature libraries. In addition t
 
 In the example above, the following libraries are shared:
 
-```
+```console
   libs/
 
     common-ui/
@@ -413,7 +413,7 @@ export class ComponentsModule {}
 
 The README should identify the purpose of the library and outline the public API for the library. The document may also include other details such as:
 
-*  `code owner`, 
+*  who is the codeowner, 
 *  visualization of the libraries usages (dependecy-graph)
 *  visualization of the dependency-constraints (which apps or libraries are authorized to USE this library). e.g.
   >  ![DepGraph](https://nrwl.io/content/nx/images/dep-graph.png)
@@ -598,7 +598,6 @@ These are the types of projects in the workspace:
 * app-specific component lib
 * app-specific data-access lib
 * app-specific utils lib
-
 * shared component lib
 * shared data-access lib
 * shared util lib
@@ -616,7 +615,7 @@ The following invariants hold:
 4. a project cannot have circular dependencies
 5. a project that lazy loads another project cannot import it directly.
 
-```
+```console
    app
     |
  app-specific feature
@@ -735,7 +734,7 @@ To answer that question, ask yourself:
 
 Create a new feature library or modify an existing feature library. All (most) feature libraries are app-specific, so you need to select a application section directory to put it.
 
-```
+```console
       Adding a new route?    Adding a new screen? App-specific Use Case?
           /                       \
          /no                       \ yes
@@ -787,7 +786,7 @@ Again, ask yourself:
 
 Create a dumb/presentation component. If this component is specific to the application you are working on, add it to a component library in that appropriate directory. If no suitable component library exists, create a new component library in that directory. If this component can be used across applications, add it to a shared library. If it is shared, document it and add more tests.
 
-```
+```console
     Adding a component that depends only on inputs and outputs?
           /                       \
          / no                      \ yes
@@ -824,7 +823,7 @@ Ask yourself: can I extract a dumb component that will do most of the displaying
 
 You can create a new component library by running:
 
-```
+```console
 npm run workspace-schematic 
     -- components-lib components 
     --directory=safe 
@@ -852,7 +851,7 @@ Again, ask yourself:
 * Do I need to hit another endpoint?
 * Do I need to get more data form an existing endpoint?
 
-```
+```console
     Do I need to hit another endpoint? Do I need more data than I currently have?
           /                       \
          / no                      \ yes
@@ -887,7 +886,7 @@ Writing generic data-access libraries is challenging. See `aircraft/data-access`
 
 You can create a new data-access library by running:
 
-```
+```console
 npm run workspace-schematic 
     -- data-access-lib data-access-logbook 
     --directory=safe 
@@ -898,7 +897,7 @@ The library will be created and configured properly (all the tags will be set co
 
 By default the state name will be derived from the library and the directory names. You can pass it explicitly, like this:
 
-```
+```console
 npm run workspace-schematic 
     -- data-access-lib data-access-logbook 
     --directory=safe 
@@ -917,7 +916,7 @@ npm run workspace-schematic
 
 To create/update, You can create a new utils library by running:
 
-```
+```console
 npm run workspace-schematic 
     -- utils-lib utils-testing 
     --directory=safe 
