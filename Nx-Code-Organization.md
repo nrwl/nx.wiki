@@ -117,11 +117,11 @@ Nx Workspace File Structure
 
 #### Naming Conventions
 
-It is important to note that the NgModule names above ^ use dash-case syntax to denote the path downward from `libs/`. And The actual NgModule classname uses similar upper-camelcase notations. 
+It is important to note that the **NgModule** names above ^ use dash-case syntax to denote the path downward from `libs/`. And The actual **NgModule** classname uses similar upper-camelcase notations. 
 
-For example, the NgModule in the Feature-Work library has names based on conventions:
+For example, the **NgModule** in the Feature-Work library has names based on conventions:
 
-*  `lmo-feature-work.module.ts` is an NgModule in the `lmo` grouping directory for the `feature-work` library.
+*  `lmo-feature-work.module.ts` is an **NgModule** in the `lmo` grouping directory for the `feature-work` library.
 *  `lmo-feature-work.module.ts` also exports a class using the upper-camelcase notation `export class LmoFeatureWorkModule { }`
 *  Only the library public NgModule uses this convention.
 
