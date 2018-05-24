@@ -445,7 +445,7 @@ Example - Component Library Module:
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LoadingComponent } from './loading/loading.component';
-import { ConfirmButtonComponent } from './confirm-window/confirm-window.component';
+import { ConfirmButtonComponent } from './confirm-button/confirm.component';
 
 @NgModule({
   imports: [CommonModule],
