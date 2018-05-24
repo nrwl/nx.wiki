@@ -198,7 +198,9 @@ Our `apps` composed UI and services using 1..n libraries. Libs are included into
 
 Some libraries are used only by a particular app (e.g., lmo) and should go into the appropriate directory (e.g., `libs/lmo`). We call them  "app-specific". Even though such libraries can be used in more than one place, the goal of creating them is not code reuse, but factoring the application into well-defined modules to simplify the application's maintenance.
 
-Most app-specific libraries are used in only one "app", but not all of them. For instance, `lmo` and `lmo-wall` are two separate apps that can use the same set of modules. The `safe` and `safe-downgraded` apps also use the same set of libs.
+Most app-specific libraries are used in only one "app", but not all of them. 
+
+For instance, `lmo` and `lmo-wall` are two separate apps that can use the same set of modules. The `safe` and `safe-downgraded` apps also use the same set of libs.
 
 > Think of app-specific lib as being used in one "app" or in a "few very-closely related apps" (e.g., safe and safe-downgraded).
 
