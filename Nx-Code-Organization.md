@@ -121,9 +121,18 @@ It is important to note that the **NgModule** names above ^ use dash-case syntax
 
 For example, the **NgModule** in the Feature-Work library has names based on conventions:
 
-*  `lmo-feature-work.module.ts` is an **NgModule** in the `lmo` grouping directory for the `feature-work` library.
-*  `lmo-feature-work.module.ts` also exports a class using the upper-camelcase notation `export class LmoFeatureWorkModule { }`
 *  Only the library public NgModule uses this convention.
+*  `lmo-feature-work.module.ts` is an **NgModule** in the `lmo` grouping directory for the `feature-work` library.
+*  `lmo-feature-work.module.ts` also exports a class using the upper-camelcase notation: 
+   ```ts
+   @NgModule({
+     imports: [CommonModule, HttpClientModule],
+     declarations: [],
+     providers: []
+   })
+   export class LmoFeatureWorkModule {  
+   }
+   ```
 
 
 
