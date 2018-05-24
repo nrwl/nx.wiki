@@ -541,7 +541,9 @@ export class DataAccessAircraftModule {}
 
 It's easy to **reuse data-access** libraries, so focus on creating more shared data-access libraries.
 
-If a library is shared, document it. Often building a shared data-access library requires you to get data from multiple endpoints. In this case build an api where you specify exactly what fields you depend on, to indicate which endpoints to hit (see the aircraft data access library).
+>  If a library is shared, document it! 
+
+Often building a shared data-access library requires you to get data from multiple endpoints. In this case build an api where you specify exactly what fields you depend on, to indicate which endpoints to hit (see the aircraft data access library).
 
 When using NgRx facades, developers should consider three (3) levels of APIs:
 
