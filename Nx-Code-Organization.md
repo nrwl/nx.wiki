@@ -476,6 +476,8 @@ The README should identify the purpose of the library and outline the public API
 *  visualization of the dependency-constraints (which apps or libraries are authorized to USE this library). e.g.
   >  ![DepGraph](https://nrwl.io/content/nx/images/dep-graph.png)
 
+<br/>
+
 ###### Document Components
 
 This is an example of a well-documented component: [Autocomplete](https://github.com/angular/material2/blob/master/src/lib/autocomplete/autocomplete.ts). You don't have to write this much documentation for every single component, but a description and a few examples of how to use it are required.
