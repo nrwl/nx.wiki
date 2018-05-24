@@ -375,6 +375,7 @@ export class StoresFeatureDashboardModule {}
 ###### Using Custom Router Modules in Libraries
 
 While the previous sample embeds the actual Router configuration within the exported library module, this is not ideal. A best-practice is to use a separate, custom route module to encapsulate the routing configuration details.
+
 Let's create `dashboard-routing.module.ts`:
 
 
@@ -400,6 +401,8 @@ import { DashboardComponent } from './components/dashboard/dashboard.component';
 export class DashboardRoutingModule {}
 ```
 
+And now our library's public NgModule is leaner and more concise:
+
 ```typescript
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
@@ -414,6 +417,8 @@ import { DashboardRoutingModule } from './dashboard-routing.module';
 })
 export class StoresFeatureDashboardModule {}
 ```
+
+> For this library, our `dashboard-routing.module.ts` is not part of the public API. e.g. not listed in the `index.ts` barrel. This means our `dashboard-routing.module.ts` is effectively private within our library.
 
 ###### **Testing** Feature Libraries:
 
