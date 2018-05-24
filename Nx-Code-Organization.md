@@ -418,7 +418,7 @@ import { DashboardRoutingModule } from './dashboard-routing.module';
 export class StoresFeatureDashboardModule {}
 ```
 
-> For this library, our `dashboard-routing.module.ts` is not part of the public API. e.g. not listed in the `index.ts` barrel. This means our `dashboard-routing.module.ts` is effectively private within our library.
+For this library `libs/store/feature-dashboard`, our `dashboard-routing.module.ts` is not part of the public API since it will not be listed in the `index.ts` barrel. This means our `dashboard-routing.module.ts` is effectively private within our library.
 
 ###### **Testing** Feature Libraries:
 
