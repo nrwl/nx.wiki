@@ -449,8 +449,8 @@ import { ConfirmButtonComponent } from './confirm-button/confirm.component';
 
 @NgModule({
   imports: [CommonModule],
-  declarations: [LoadingComponent, ConfirmWindowComponent],
-  exports: [LoadingComponent, ConfirmWindowComponent]
+  declarations: [LoadingComponent, ConfirmButtonComponent],
+  exports: [LoadingComponent, ConfirmButtonComponent]
 })
 export class ComponentButtonsModule {}
 ```
