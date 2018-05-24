@@ -875,12 +875,12 @@ New DataAccess Libs      It isn't anything from the list of entities below.
                                   /        \
                                  /no        \ yes
                                /             \
-           Is there a data-access library    Is there a data-access library
+           Is there a data-access library   Is there a data-access library
               that suited well for it?      that suited well for it?
                  /no       \ yes                    /no       \ yes
                 /           \                     /            \
-        Create a New    Modify an Existing    Create a New      Modify an Existing
-         Shared Lib        Shared Lib         App-Specific Lib   App-Specific Lib
+        Create a New    Modify an Existing  Create a New      Modify an Existing
+         Shared Lib        Shared Lib       App-Specific Lib   App-Specific Lib
 ```
 
 Look for opportunities to create reusable data-access libraries. In particular, if you are fetching one of the following:
