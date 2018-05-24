@@ -1,0 +1,913 @@
+# Code Organization Guidelines ()
+
+Using Nx 6.x (with Angular CLI v6.x), developers use MonoRepository featurs to split applications into multiple libraries or create shared/reusable libraries. 
+
+In addition to the information presented here, developers may also watch the following free video course on Nx Workspace, apps and libs: [Angular Enterprise Playbook: Nx Workspace](https://angularplaybook.com/p/nx-workspaces).
+
+<a href="https://angularplaybook.com/p/nx-workspaces" target="_blank">
+![screen shot 2018-05-24 at 3 12 02 pm](https://user-images.githubusercontent.com/210413/40511318-eac23984-5f64-11e8-8521-7725e573bcfc.png)
+</a>
+
+<br>
+
+## Understanding Conventions and Organization
+
+Below is a sample Workshpace structure that will be used to explore conventions and usages:
+
+Nx Workspace File Structure
+
+```console
+  apps/
+    stores/
+      src/
+        main.ts
+        app/
+          app.module.ts
+    lmo/
+      src/
+        main.ts
+        app/
+          app.module.ts
+
+    lmo-wall/
+      src/
+        main.ts
+        app/
+          app.module.ts
+
+  libs/
+    stores/
+      feature-dashboard/        
+        src/
+          index.ts
+          lib/
+            stores-feature-dashboard.module.ts
+      feature-picking/
+        src/
+          index.ts
+          lib/
+            stores-feature-picking.module.ts
+
+    lmo/
+      feature-work/
+        src/
+          index.ts
+          lib/
+            lmo-feature-work.module.ts
+      feature-supervision/
+        src/
+          index.ts
+          lib/
+            lmo-feature-supervision.module.ts
+      components/
+        src/
+          index.ts
+          lib/
+
+      data-access/
+
+    picking/
+      components/
+        src/
+          index.ts
+          lib/
+            picking-components.module.ts
+      data-access/
+        src/
+          index.ts
+          lib/
+            picking-data-access.module.ts
+
+    flight/
+      components/
+        src/
+          index.ts
+          lib/
+            flight-components.module.ts
+      data-access/
+        src/
+          index.ts
+          lib/
+            flight-data-access.module.ts
+
+    core/
+      testing/
+        src/
+          index.ts
+          lib/
+
+      services/
+        src/
+          index.ts
+          lib/
+            services.module.ts
+      utils/
+        src/
+          index.ts
+          lib/
+
+    common-ui/
+      components/
+        src/
+          index.ts
+          lib/
+            shared.component.ts
+            common-ui-components.module.ts
+```
+
+<br/>
+
+#### Naming Conventions
+
+It is important to note that the NgModule names above ^ use dash-case syntax to denote the path downward from `libs/`. And The actual NgModule classname uses similar upper-camelcase notations. 
+
+For example, the NgModule in the Feature-Work library has names based on conventions:
+
+*  `lmo-feature-work.module.ts` is an NgModule in the `lmo` grouping directory for the `feature-work` library.
+*  `lmo-feature-work.module.ts` also exports a class using the upper-camelcase notation `export class LmoFeatureWorkModule { }`
+*  Only the library public NgModule uses this convention.
+
+
+
+## Apps
+
+Apps configure dependency injection and wire up libraries by using the router. They should not contain any components, services, or business logic. Libraries contain all of these. All `.forRoot` calls should be in `apps`. All `.forFeature` calls should be in `libs`. 
+
+An example of an app module:
+
+```typescript
+@NgModule({
+  imports: [
+    BrowserModule,
+    NxModule.forRoot(),
+    TypeaheadModule.forRoot(),
+    StoreModule.forRoot({user}),
+    EffectsModule.forRoot([AuthEffects]),
+    RouterModule.forRoot([
+      {
+        path: 'history',
+        loadChildren: '@techops-ui/safe/history-search#HistorySearchModule'
+      }
+    ]),
+    !environment.production ? StoreDevtoolsModule.instrument() : []
+  ]
+  declarations: [AppComponent],
+  bootstrap: [AppComponent]
+})
+export class AppModule {}
+```
+
+In other words, every app is a binary. It defines how to build the artifacts that will be shipped to the user. If we have two separate targets (say desktop and mobile), we might have two separate apps. In other common case is to create a separate app for the downgrade scenario.
+
+
+Libraries can be organized in parent grouping folders. Consider the grouping `flight` for two libraries `components` and `data-access`:
+
+```console
+  libs/
+    flight/
+      components/
+        src/
+          index.ts
+          lib/
+            flight-components.module.ts
+      data-access/
+        src/
+          index.ts
+          lib/
+            flight-data-access.module.ts
+```             
+
+
+<br/>
+
+## Libs
+
+Libs are not binaries. They are similar to node modules or nuget packages.
+
+Our `apps` composed UI and services using 1..n libraries. Libs are included into the apps when we bundle the apps. The purpose of having libs is to partition your code into smaller units that are easier to maintain and promote code reuse. With Angular CLI 6.x, libraries can be use within `/apps` applications or bundled and deployed to npm as a stand-alone package.
+
+
+
+
+Some libraries are used only by a particular app (e.g., lmo) and should go into the appropriate directory (e.g., `libs/lmo`). We call them  "app-specific". Even though such libraries can be used in more than one place, the goal of creating them is not code reuse, but factoring the application into well-defined modules to simplify the application's maintenance.
+
+Most app-specific libraries are used in only one "app", but not all of them. For instance, `lmo` and `lmo-wall` are two separate apps that can use the same set of modules. The `safe` and `safe-downgraded` apps also use the same set of libs.
+
+> Think of app-specific lib as being used in one "app" or in a "few very-closely related apps" (e.g., safe and safe-downgraded).
+
+<br/>
+
+Most app-specific libraries can be categorized in the following way:
+
+* **Feature library**: contains a router configuration for a particular application section. Most of the components in such a library are smart components that interact with the NgRx Store. This type of library also contains most of the application logic, validation etc. **Feature libraries are almost always app-specific.**
+* **Component library**: contains only presentational/dumb components.
+* **Feature-State**: contains ngrx state management files and logic specific to a feature.
+* **Data-access library**: contains an ngrx setup responsible for fetching and maintaining data.
+* **Utility library**: contains utilities; may not include an ngModule if DI providers are not needed
+* **Core Library**: fundamental classes and ngModules important for other libraries
+
+<br/>
+
+In the example above, the following libraries are app-specific:
+
+```
+  libs/
+
+    stores/
+      feature-dashboard/
+        src/
+          index.ts
+          lib/
+            stores-feature-dashboard.module.ts  // <--- module name conformant to lib path
+              
+      feature-picking/
+        src/
+          index.ts
+          lib/
+            stores-dashboard.module.ts          // <--- module name conformant to lib path
+
+    lmo/
+      feature-work/
+        src/
+          index.ts
+          lib/
+            lmo-feature-work.module.ts          // <--- module name conformant to lib path
+      feature-supervision/
+        src/
+          index.ts
+          lib/
+            lmo-feature-supervision.module.ts   // <--- module name conformant to lib path
+      components/
+        index.ts
+      data-access/
+        index.ts
+
+```
+
+Matching the exported module class naming to the library path enables easy navigation:
+
+*  `export class StoresFeatureDashboardModule {}`
+*  `export class StoresFeaturePickingModule {}`
+*  `export class LmoFeatureWorkModule {}`
+*  `export class LmoFeatureSupervisionModule {}`
+
+
+Ideally, most of our app-specific libraries are feature libraries. In addition to app-specific libraries, the workspace contains shared libraries.
+
+* **Component library**. It contains only presentational/dumb components that can be used across many applications.
+* **Data-access library**.  It contains an ngrx setup responsible for fetching and maintaining data used across many applications.
+* **Utility library**. It contains common utilities used by many libraries and applications.
+
+In the example above, the following libraries are shared:
+
+```
+  libs/
+
+    common-ui/
+      components/
+        index.ts
+        src/
+          shared.component.ts
+
+    core/
+      testing/
+        src/
+          index.ts
+          lib/
+
+      services/
+        src/
+          index.ts
+          lib/
+            services.module.ts
+      utils/
+        src/
+          index.ts
+          lib/          
+```
+
+Some shared libraries are used across most applications (e.g., `common-ui/components`), they are domain agnostic. Some are only used in a few application (e.g., `flight/data-access`)--they are domain-specific.
+
+Sometimes, it is not easy to see if a library should be shared or not. See the decision trees below for some guidance.
+
+
+##### Testing
+
+Different library types require different tests.
+
+* Component libraries should have isolated tests exercising individual components.
+* Data-access libraries should have isolated tests exercising effects and reducers. Effects, reducers, and selectors all require different types of test.
+* Feature libraries should have integration tests.
+
+>  Feature libraries integration tests are by far the most important ones. They ensure apps actually work.
+
+##### Naming conventions
+
+Project names & all file names should be lowercase with hyphens instead of underscores.
+
+* **Component library**: components or components-* (e.g., components-buttons)
+* **Data-access library**.  data-access, or data-access-* (e.g., aircraft/data-access)
+* **Utility library**: utilities, utilities-*, services, services-* (e.g., utilities-testing)
+* **Feature library**:  feature-* (e.g., feature-dashboard)
+
+
+
+<br/>
+
+#### Library Type: Feature Library
+
+Feature libraries contain router configurations for a particular application section. 
+
+Most of the components in such a library are smart components that interact with the NgRx Store. This type of library also contains most of the application logic, validation etc. **Feature libraries** are almost always app-specific.
+
+**Name**: feature-* (e.g., feature-dashboard).
+
+```console
+  libs/
+    stores/
+      feature-dashboard/        
+        src/
+          index.ts
+          lib/
+            stores-feature-dashboard.module.ts
+```
+
+###### Example -Feature Library Module:
+
+
+```typescript
+import { NgModule } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+
+import { DashboardComponent } from './components/dashboard/dashboard.component';
+
+@NgModule({
+  imports: [
+    CommonModule,
+    RouterModule.forChild([
+      {
+        path: '',
+        component: DashboardComponent,
+        pathMatch: 'full'
+      }
+    ])
+  ],
+  declarations: [DashboardComponent]
+
+})
+export class StoresFeatureDashboardModule {}
+```
+
+> Note that only the library's exported, public NgModule should conform to the above naming conventions.
+
+###### **Testing** Feature Libraries:
+
+Write integration tests exercises a feature (see `history-search.module.spec.ts`). These tests provide the most value. They are also the hardest to write. Talk to the team to find good examples you can use. Also, read the following guide on testing: [Guide on Testing](https://angular.io/guide/testing).
+
+<a href="https://angular.io/guide/testing" target="_blank">
+![screen shot 2018-05-24 at 3 18 02 pm](https://user-images.githubusercontent.com/210413/40511548-b20b300e-5f65-11e8-85ec-b3c2a23d78c7.png)
+</a>
+
+----
+
+<br/>
+
+### Library Type: Component Library
+
+A component library contains **dumb/presentational** components. An app-specific component library contains the components specific to a particular application (or a few very closely connected applications). A shared component library contains components used in multiple applications or across many business functions.
+
+**Name Convention**: components or components-* (e.g., components-buttons).
+
+Example - Component Library Module:
+
+```typescript
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { LoadingComponent } from './loading/loading.component';
+import { ConfirmWindowComponent } from './confirm-window/confirm-window.component';
+
+@NgModule({
+  imports: [CommonModule],
+  declarations: [LoadingComponent, ConfirmWindowComponent],
+  exports: [LoadingComponent, ConfirmWindowComponent]
+})
+export class ComponentsModule {}
+```
+
+>  Note: components and classes contained within a library should be imported with relative paths. Components and services imported from outside the current library must use npmScoped imports (eg. `@tuskdesk-suite/feature-supervision/`) instead of relative paths. TsLint rules have been configure to display errors for such violations.
+
+##### Documentation  
+
+###### Documenting Libraries
+
+The README should identify the purpose of the library and outline the public API for the library. The document may also include other details such as:
+
+*  `code owner`, 
+*  visualization of the libraries usages (dependecy-graph)
+*  visualization of the dependency-constraints (which apps or libraries are authorized to USE this library).
+
+![DepGraph](https://nrwl.io/content/nx/images/dep-graph.png)
+
+###### Document Components
+
+This is an example of a well-documented component: [Autocomplete](https://github.com/angular/material2/blob/master/src/lib/autocomplete/autocomplete.ts). You don't have to write this much documentation for every single component, but a description and a few examples of how to use it are required.
+
+###### **Testing** Angular Components:
+
+Test components in the integration fashion as described here: 
+
+*  [Testing Angular Components](https://blog.nrwl.io/essential-angular-testing-192315f8be9b). 
+  
+Also, read the following guide on testing: 
+
+*  [Guide on Testing](https://angular.io/guide/testing).
+
+>  **It's easy** to reuse component libraries, so focus on creating more shared component libraries. 
+
+If a library is shared, document it. Include a README.md in the library.
+
+```console
+  libs/
+    stores/
+      feature-dashboard/        
+        README.md
+        src/
+          index.ts
+          lib/
+            stores-feature-dashboard.module.ts
+```
+
+###### Types of Angular [View]  Components
+
+Angular Best practices recommend building your application libraries with two (2) types of view components:
+
+*  Smart Components
+*  Presentational (aka Dumb) Components
+
+What are **Dumb/presentational** components?:
+
+Dumb components have no or very little business logic. They mostly rely on inputs and outputs to communicate with the outside world. Dumb components only: 
+
+*  render data in a presentational format (e.g., display a user ticket), and
+*  announce user interactions using outputs 
+
+Dumb components are fully generic/domain-agnostic (e.g,. data-table), some are not (e.g, log-book-table). Dumb components are highly reusable and are the easiest to test
+
+##### ticket-card.component.ts
+
+```ts
+@Component({
+  selector: 'ticket-card',
+  styleUrls: ['./ticket-card.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+      <mat-card class="ticket-card" *ngIf="ticket">
+        ...
+      </mat-card>
+   `
+})
+export class TicketCardComponent {
+  @Input() users: User[];
+  @Input() ticket: Ticket;
+
+  @Output() save     = new EventEmitter<Ticket>();
+  @Output() cancel   = new EventEmitter<void>();
+  @Output() reassign = new EventEmitter<string>();
+  @Output() complete = new EventEmitter<Ticket>();
+
+  title(ticket): string {
+    const status = ticket.completed ? 'Finished' : 'Pending';
+    return !ticket.id ? 'Create New Ticket' : `${status} Ticket `;
+  }
+}
+```
+
+Smart components manage or delegate business logic and use DI to inject services. Smart components have child instances of dumb components:
+
+##### ticket-create.component.ts
+
+```ts
+@Component({
+  selector: 'ticket-creator',
+  styleUrls: ['./ticket-create.component.css'],
+  template: `      
+      <div fxLayout fxLayoutAlign="center center">
+        <ticket-card  [ticket]="ticket" 
+                      [users]="users$ | async" >
+        </ticket-card>
+      </div>
+   `
+})
+export class TicketCreatorComponent {
+  users$: Observable<User[]> = this.service.users$;
+  ticket: Ticket = makeNewTicket();
+
+  constructor(public service: TicketsFacade, public users: UsersFacade) {}
+}
+```
+
+#### Library Type: Data-Access Library
+
+Data-access libraries may contain NgRx state management features and REST or webSocket services that function as client-side delegate layers to server tier APIs.
+
+**Name Conventions **: data-access or data-access-*.
+
+###### Example Data-Access Library Module:
+
+```typescript
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { StoreModule } from '@ngrx/store';
+import { EffectsModule } from '@ngrx/effects';
+import { aircraftReducer } from './+state/state.reducer';
+import { stateInitialState } from './+state/state.init';
+import { AircraftEffects } from './+state/state.effects';
+
+@NgModule({
+  imports: [
+    CommonModule,
+    StoreModule.forFeature('aircraft', aircraftReducer, {
+      initialState: stateInitialState
+    }),
+    EffectsModule.forFeature([AircraftEffects])
+  ],
+  providers: [AircraftEffects]
+})
+export class DataAccessAircraftModule {}
+```
+
+It's easy to **reuse data-access** libraries, so focus on creating more shared data-access libraries.
+
+If a library is shared, document it. Often building a shared data-access library requires you to get data from multiple endpoints. In this case build an api where you specify exactly what fields you depend on, to indicate which endpoints to hit (see the aircraft data access library).
+
+When using NgRx facades, developers should consider three (3) levels of APIs:
+
+*  API for your HTTP REST services: these are simple, public methods invoked by views or facades. These methods hide the complexity of using an internal HTTPClient service.
+*  API for your NgRx facades: api that is used only at the view component levels to 
+  * publish query observables as properties: observables to live NgRx store selectors 
+  * public methods calls that internally dispatch actions to the NgRx store.
+*  API for your NgRx Effects: define which effects will 'run' for which NgRx action. These effects usually run asynchronous processes. Developers should review the blog [NgRx: Messaging Patterns and Techniques with Effects](https://blog.nrwl.io/ngrx-patterns-and-techniques-f46126e2b1e5).
+
+#### Library Type: Utility/Services Library
+
+A utility contains common utilities/services used by many libraries.
+
+**Name Conventions**: utilities, utilities-*, services, services- (e.g., utilities-testing)
+
+##### Example - Utility Library Index File (aka Barrel):
+
+```typescript
+export { navigateToPage } from './src/navigate-to-page';
+export { HttpMockBackend } from './src/http-mock-backend';
+```
+##### **Testing** Utilities:
+
+How to test utilities depends on the type of the utility. Isolated tests tend to work well with pure typescript utilities. Integration tests work well with Angular utilities. Read the following guide on testing: [Guide on Testing](https://angular.io/guide/testing).
+
+<br/>
+
+---
+
+### Dependencies
+
+These are the types of projects in the workspace:
+
+* app
+
+* app-specific feature lib (e.g., safe/feature-history-search)
+* app-specific component lib
+* app-specific data-access lib
+* app-specific utils lib
+
+* shared component lib
+* shared data-access lib
+* shared util lib
+
+The following invariants hold:
+
+1. a **lib** cannot depend on an app
+2. an **app-specific** library cannot depend on a lib from another app (e.g., "safe/*" can only depend on libs from "safe/*" or shared libs)
+3. a **shared library** cannot depend on on a app-specific lib (e.g., "common-ui/*" cannot depend on  "safe/*")
+6. a **component library** cannot depend on a feature library, or a data-access library.
+7. a **utils library** cannot depend on a feature library, data-access library, or a component library.
+8. a **data-access library** cannot depend on a feature library, or a component library.
+4. a project cannot have circular dependencies
+5. a project that lazy loads another project cannot import it directly.
+
+```
+   app
+    |
+ app-specific feature
+    |
+    |-------------------->app-specific data-access
+    |                          |
+    |->app-specific component  |
+           |                   |
+           |                   |
+           -------------------------------->app-specific utils
+           |                   v                    |
+           |          shared data-access            |
+           v                   |                    |
+      shared component         |                    |
+           |                   v                    v
+           |--------------------------------->shared utils
+```
+
+
+### Imposing Constraints on the Dependency Graph
+
+To help with manage complexity, Nx uses code analyses to make sure projects can only depend on each other’s well-defined public API. It also allows you to declaratively impose constraints on how projects can depend on each other.
+
+These constraints are enforced statically:
+
+*  The IDEs and editors will error if you are trying to violate these rules. 
+*  The CI will fail.
+
+
+To make constraints are defined and satisfied you need to provisions tags when creating new libs:
+
+```
+ng g lib feature-main --directory=safe --tags=safe,feature
+```
+
+Note, you can also modify the tags in .angular-cli.json after the fact, like this:
+
+```json
+{
+  "name": "engineering/data-access",
+  "root": "libs/engineering/data-access/src",
+  "test": "../../../../test.js",
+  "appRoot": "",
+  "tags": ["engineering", "data-access"] <--- change here
+},
+{
+  "name": "common-ui/components",
+  "root": "libs/common-ui/components/src",
+  "test": "../../../../test.js",
+  "appRoot": "",
+  "tags": ["shared", "components"] <--- change here
+}
+```
+
+#### tsLint Rules
+
+Once tags have associated with each library, tsLint rules can be defined to configure constraints:
+
+```json
+"nx-enforce-module-boundaries": [
+  true,
+  {
+    "allow": [],
+    "depConstraints": [
+       {  
+          "sourceTag": "shared", 
+          "onlyDependOnLibsWithTags": ["shared"]
+       },
+       { 
+          "sourceTag": "admin", 
+          "onlyDependOnLibsWithTags": ["shared", "admin" ] 
+       },
+       { 
+          "sourceTag": "client", 
+          "onlyDependOnLibsWithTags": ["shared", "client" ] 
+       },
+       { 
+          "sourceTag": "*", 
+          "onlyDependOnLibsWithTags": ["*"] 
+       }
+     ]
+  }
+]
+```
+
+With this example configuration ^ above, when we import private client code from the admin part of our repo, we will get an error.
+
+![DepConstraintsErrors](https://cdn-images-1.medium.com/max/1000/0*Ktbp7zTgDOXUF2Fo.)
+
+
+With dependency constraints, another team won’t create a dependency on your internal library. You can define which projects contain components, NgRx code, and features, so you, for instance, can disallow projects containing presentational UI components from depending on NgRx. You can define which projects are experimental and which are stable, so stable applications cannot depend on experimental projects etc.
+
+<br/>
+
+---
+
+### When to Create New Libraries and Where Should They Be Placed?
+
+It's not easy to decide where your code should live or if should it be shared or not. The following decision trees can be helpful when deciding which libary to update or create.
+
+<br/>
+
+#### Creating Feature Libraries
+
+Here is a common question: "Should I Create/Update Feature Library?".
+
+To answer that question, ask yourself:
+
+* Am I adding a new route?
+* Am I adding a new "application screen"?
+* Am I working on an app-specific use case?
+
+Create a new feature library or modify an existing feature library. All (most) feature libraries are app-specific, so you need to select a application section directory to put it.
+
+```
+      Adding a new route?    Adding a new screen? App-specific Use Case?
+          /                       \
+         /no                       \ yes
+        /                           \
+   Don't Create            Is there a feature lib suited for it?
+  New Feature Libs        (it doesn't create new RouterModule.forChild)
+                                  /       \
+                                 /no       \ yes
+                                /           \
+                          Create a New       Modify an Existing
+                          App-Specific Lib      Feature-Specific Lib
+```
+
+#### How to create a Feature Library
+
+You can create a new feature library by running:
+
+```console
+npm run workspace-schematic -- feature-lib feature-main --directory=safe --shared=false
+```
+
+The library will be created and configured properly (all the tags will be set correctly). By default the directory indicates the app name, but we can pass it separately, like this:
+
+```console
+npm run workspace-schematic -- feature-lib feature-main --directory=logbook --app=safe --shared=false
+```
+
+>  See `tools/schematics/feature-lib/schema.json` for more information about the available flags.
+
+
+<br/>
+
+
+#### Creating Component Libraries
+
+Here is another common question: "Should I Create/Update Component Library?"
+
+Again, ask yourself:
+
+* Can I extract some of the functionality into components with only inputs and outputs (i.e., dumb components)?
+
+Create a dumb/presentation component. If this component is specific to the application you are working on, add it to a component library in that appropriate directory. If no suitable component library exists, create a new component library in that directory. If this component can be used across applications, add it to a shared library. If it is shared, document it and add more tests.
+
+```
+    Adding a component that depends only on inputs and outputs?
+          /                       \
+         / no                      \ yes
+        /                           \
+   Don't Create         Is this component specific to a particular application?
+New Component Libs       My component doesn't display any of the entities listed below.
+                                  /       \
+                                 /no        \ yes
+                               /             \
+           Is there a component library    Is there a component library
+              that suited well for it?      that suited well for it?
+                 /no       \ yes                    /no       \ yes
+                /           \                     /            \
+        Create a New    Modify an Existing    Create a New    Modify an Existing
+         Shared Lib        Shared Lib        App-Specific Lib  App-Specific Lib
+```
+
+Look for opportunities to extract dumb components that can be reused in other contexts. In particular, if you are displaying one of the following:
+
+* fleet
+* aircraft
+* station
+* log book
+* user
+* employee
+* flight
+* part/material
+
+Ask yourself: can I extract a dumb component that will do most of the displaying? Can it be used elsewhere? Talk to your team leads.
+
+#### How to create a Component Library
+
+You can create a new component library by running:
+
+```
+npm run workspace-schematic -- components-lib components --directory=safe --shared=false
+npm run workspace-schematic -- components-lib components-shared --directory=common-ui --shared=true
+```
+
+The library will be created and configured properly (all the tags will be set correctly).
+
+>  See `tools/schematics/components-lib/schema.json` for more information about the available flags.
+
+
+<br/>
+
+#### Creating Data-Access Libraries
+
+For the qeustion: "Should I Create/Update Data-Access Library?"
+
+Again, ask yourself:
+
+* Do I need to hit another endpoint?
+* Do I need to get more data form an existing endpoint?
+
+```
+    Do I need to hit another endpoint? Do I need more data than I currently have?
+          /                       \
+         / no                      \ yes
+        /                           \
+   Don't Create         Is the data specific to my application?
+New DataAccess Libs      It isn't anything from the list of entities below.
+                                  /        \
+                                 /no        \ yes
+                               /             \
+           Is there a data-access library    Is there a data-access library
+              that suited well for it?      that suited well for it?
+                 /no       \ yes                    /no       \ yes
+                /           \                     /            \
+        Create a New    Modify an Existing    Create a New      Modify an Existing
+         Shared Lib        Shared Lib         App-Specific Lib   App-Specific Lib
+```
+
+Look for opportunities to create reusable data-access libraries. In particular, if you are fetching one of the following:
+
+* fleet
+* aircraft
+* station
+* log book
+* user
+* employee
+* flight
+* part/material
+
+Writing generic data-access libraries is challenging. See `aircraft/data-access` as an example example. See `apps/playground` to see how it can be used.
+
+#### How to create a Data-Access Library
+
+You can create a new data-access library by running:
+
+```
+npm run workspace-schematic -- data-access-lib data-access-logbook --directory=safe --shared=false
+```
+
+The library will be created and configured properly (all the tags will be set correctly).
+
+By default the state name will be derived from the library and the directory names. You can pass it explicitly, like this:
+
+```
+npm run workspace-schematic -- data-access-lib data-access-logbook --directory=safe --stateName=items --shared=false
+```
+
+>  See `tools/schematics/data-access-lib/schema.json` for more information about the available flags.
+
+
+
+<br/>
+
+
+#### Creating a Utils Library
+
+To create/update, You can create a new utils library by running:
+
+```
+npm run workspace-schematic -- utils-lib utils-testing --directory=safe --shared=false
+```
+
+The library will be created and configured properly (all the tags will be set correctly).
+
+>  See `tools/schematics/utils-lib/schema.json` for more information about the available flags.
+
+<br/>
+
+----
+
+<br/>
+
+### Quick How-To
+
+#### Extracting a feature lib from an app
+
+The process of extracting of an app-specific lib looks like this:
+
+* Run `ng g lib lib-name --directory=app-name` (add `--routing`, `--lazy`, and `--parentModule` if needed)
+* Copy the content of the app (everything except index.html, main.ts, polyfills.ts, app.module.ts, app.component.ts and other "global" files) into the lib.
+* Update `app.module.ts` to remove all the imports and declarations that are no longer needed. Leave `forRoot` calls there, but you may have to update them (e.g., `StoreModule.forRoot({})`).
+* Replace all `forRoot` calls with `forFeature` calls in the feature lib. You will have to introduce a prefix for the store, so you will have to update the tests and the production code to reflect that.
+* Replace `BrowserModule` with `CommonModule` in the feature lib. BrowserModule can only be imported once, and it should be done at the app level.
+* Create an integration test that exercises the new module without requiring the containing app.
+
+#### Should I build a app-specific or a shared library?
+
+You should seriously consider creating a shared library if you are dealing with one of the following:
+
+* fleet
+* aircraft
+* station
+* log book
+* user
+* employee
+* flight
+* part/material
+
+>  Note: shared libraries require more tests and better documentation. 
+
+If you aren't dealing with one of the items above and you aren't sure if your code is going to be reused, build an app-specific lib.
