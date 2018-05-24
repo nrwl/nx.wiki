@@ -1,4 +1,4 @@
-# Code Organization Guidelines ()
+# Code Organization Guidelines
 
 Using Nx 6.x (with Angular CLI v6.x), developers use MonoRepository featurs to split applications into multiple libraries or create shared/reusable libraries. 
 
@@ -10,7 +10,7 @@ In addition to the information presented here, developers may also watch the fol
 
 ## Understanding Conventions and Organization
 
-Below is a sample Workshpace structure that will be used to explore conventions and usages:
+Below is a sample Nx *Workspace* structure... one that will be used to explore conventions and usages in this guidelines document:
 
 Nx Workspace File Structure
 
