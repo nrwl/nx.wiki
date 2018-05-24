@@ -370,7 +370,7 @@ import { DashboardComponent } from './components/dashboard/dashboard.component';
 export class StoresFeatureDashboardModule {}
 ```
 
-> Note that only the library's exported, public NgModule should conform to the above naming conventions.
+> Note that only the library's exported, public NgModule classname conforms to our naming conventions.
 
 ###### **Testing** Feature Libraries:
 
