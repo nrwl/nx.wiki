@@ -363,8 +363,9 @@ export class StoresFeatureDashboardModule {}
 
 Write integration tests exercises a feature (see `history-search.module.spec.ts`). These tests provide the most value. They are also the hardest to write. Talk to the team to find good examples you can use. Also, read the following guide on testing: [Guide on Testing](https://angular.io/guide/testing).
 
-<a href="https://angular.io/guide/testing" target="_blank">
-![screen shot 2018-05-24 at 3 18 02 pm](https://user-images.githubusercontent.com/210413/40511548-b20b300e-5f65-11e8-85ec-b3c2a23d78c7.png)
+
+[![angular_testing](https://user-images.githubusercontent.com/210413/40511548-b20b300e-5f65-11e8-85ec-b3c2a23d78c7.png)](https://angular.io/guide/testing)
+
 </a>
 
 ----
