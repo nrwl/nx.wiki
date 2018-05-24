@@ -407,7 +407,13 @@ export class ComponentButtonsModule {}
 
 > Path === `libs/component-buttons/src/component-buttons.module.ts`
 
->  Note: components and classes contained within a library should be imported with relative paths. Components and services imported from outside the current library must use npmScoped imports (eg. `@tuskdesk-suite/feature-supervision/`) instead of relative paths. TsLint rules have been configure to display errors for such violations.
+###### Import Paths
+
+Components and classes **contained within** a library should be imported with relative paths. 
+
+Components and services **imported from outside** the current library must use **npmScoped** imports (eg. `@tuskdesk-suite/feature-supervision/`) instead of relative paths. 
+
+TsLint rules have been configure to display errors for such violations.
 
 ##### Documentation  
 
