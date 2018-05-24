@@ -909,7 +909,10 @@ npm run workspace-schematic
 To create/update, You can create a new utils library by running:
 
 ```
-npm run workspace-schematic -- utils-lib utils-testing --directory=safe --shared=false
+npm run workspace-schematic 
+    -- utils-lib utils-testing 
+    --directory=safe 
+    --shared=false
 ```
 
 The library will be created and configured properly (all the tags will be set correctly).
