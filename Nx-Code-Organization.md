@@ -752,8 +752,8 @@ Create a new feature library or modify an existing feature library. All (most) f
                                   /       \
                                  /no       \ yes
                                 /           \
-                          Create a New       Modify an Existing
-                          App-Specific Lib      Feature-Specific Lib
+                          Create a New     Modify an Existing
+                          App-Specific Lib    Feature-Specific Lib
 ```
 
 <br/>
@@ -809,7 +809,7 @@ New Component Libs       My component doesn't display any of the entities listed
               that suited well for it?      that suited well for it?
                  /no       \ yes                    /no       \ yes
                 /           \                     /            \
-        Create a New    Modify an Existing    Create a New    Modify an Existing
+        Create a New    Modify an Existing    Create a New   Modify an Existing
          Shared Lib        Shared Lib        App-Specific Lib  App-Specific Lib
 ```
 
