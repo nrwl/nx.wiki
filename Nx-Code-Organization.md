@@ -728,13 +728,20 @@ Create a new feature library or modify an existing feature library. All (most) f
 You can create a new feature library by running:
 
 ```console
-npm run workspace-schematic -- feature-lib feature-main --directory=safe --shared=false
+npm run workspace-schematic 
+    -- feature-lib feature-main 
+    --directory=safe 
+    --shared=false
 ```
 
 The library will be created and configured properly (all the tags will be set correctly). By default the directory indicates the app name, but we can pass it separately, like this:
 
 ```console
-npm run workspace-schematic -- feature-lib feature-main --directory=logbook --app=safe --shared=false
+npm run workspace-schematic 
+    -- feature-lib feature-main 
+    --directory=logbook 
+    --app=safe 
+    --shared=false
 ```
 
 >  See `tools/schematics/feature-lib/schema.json` for more information about the available flags.
@@ -789,8 +796,15 @@ Ask yourself: can I extract a dumb component that will do most of the displaying
 You can create a new component library by running:
 
 ```
-npm run workspace-schematic -- components-lib components --directory=safe --shared=false
-npm run workspace-schematic -- components-lib components-shared --directory=common-ui --shared=true
+npm run workspace-schematic 
+    -- components-lib components 
+    --directory=safe 
+    --shared=false
+
+npm run workspace-schematic 
+    -- components-lib components-shared 
+    --directory=common-ui 
+    --shared=true
 ```
 
 The library will be created and configured properly (all the tags will be set correctly).
@@ -845,7 +859,10 @@ Writing generic data-access libraries is challenging. See `aircraft/data-access`
 You can create a new data-access library by running:
 
 ```
-npm run workspace-schematic -- data-access-lib data-access-logbook --directory=safe --shared=false
+npm run workspace-schematic 
+    -- data-access-lib data-access-logbook 
+    --directory=safe 
+    --shared=false
 ```
 
 The library will be created and configured properly (all the tags will be set correctly).
@@ -853,7 +870,11 @@ The library will be created and configured properly (all the tags will be set co
 By default the state name will be derived from the library and the directory names. You can pass it explicitly, like this:
 
 ```
-npm run workspace-schematic -- data-access-lib data-access-logbook --directory=safe --stateName=items --shared=false
+npm run workspace-schematic 
+    -- data-access-lib data-access-logbook 
+    --directory=safe 
+    --stateName=items 
+    --shared=false
 ```
 
 >  See `tools/schematics/data-access-lib/schema.json` for more information about the available flags.
@@ -887,7 +908,8 @@ The library will be created and configured properly (all the tags will be set co
 
 The process of extracting of an app-specific lib looks like this:
 
-* Run `ng g lib lib-name --directory=app-name` (add `--routing`, `--lazy`, and `--parentModule` if needed)
+* Run `ng g lib lib-name --directory=app-name` 
+  >  (add `--routing`, `--lazy`, and `--parentModule` if needed)
 * Copy the content of the app (everything except index.html, main.ts, polyfills.ts, app.module.ts, app.component.ts and other "global" files) into the lib.
 * Update `app.module.ts` to remove all the imports and declarations that are no longer needed. Leave `forRoot` calls there, but you may have to update them (e.g., `StoreModule.forRoot({})`).
 * Replace all `forRoot` calls with `forFeature` calls in the feature lib. You will have to introduce a prefix for the store, so you will have to update the tests and the production code to reflect that.
