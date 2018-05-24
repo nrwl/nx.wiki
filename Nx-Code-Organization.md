@@ -482,6 +482,10 @@ The README should identify the purpose of the library and outline the public API
 
 This is an example of a well-documented component: [Autocomplete](https://github.com/angular/material2/blob/master/src/lib/autocomplete/autocomplete.ts). You don't have to write this much documentation for every single component, but a description and a few examples of how to use it are required.
 
+Why should this be required?  With documented public methods and properties, documentation generation is possible using tools such as [compodoc](https://github.com/compodoc/compodoc).
+
+[![compodoc](https://user-images.githubusercontent.com/210413/40515311-e8a1a272-5f71-11e8-951b-0bf4b9a8aa9b.png)](https://github.com/compodoc/compodoc)
+
 ###### **Testing** Angular Components:
 
 Test components in the integration fashion as described here: 
