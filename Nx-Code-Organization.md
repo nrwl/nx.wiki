@@ -216,31 +216,33 @@ In the example above, the following libraries are app-specific:
         src/
           index.ts
           lib/
-            stores-feature-dashboard.module.ts  // <--- module name conformant to lib path
+            stores-feature-dashboard.module.ts  
               
       feature-picking/
         src/
           index.ts
           lib/
-            stores-dashboard.module.ts          // <--- module name conformant to lib path
+            stores-dashboard.module.ts          
 
     lmo/
       feature-work/
         src/
           index.ts
           lib/
-            lmo-feature-work.module.ts          // <--- module name conformant to lib path
+            lmo-feature-work.module.ts          
       feature-supervision/
         src/
           index.ts
           lib/
-            lmo-feature-supervision.module.ts   // <--- module name conformant to lib path
+            lmo-feature-supervision.module.ts   
       components/
         index.ts
       data-access/
         index.ts
 
 ```
+
+> Notice the NgModule names above are conformant to their lib path; @see [Naming Conventions](https://github.com/nrwl/nx/wiki/Nx-Code-Organization#naming-conventions) for details.
 
 Matching the exported module class naming to the library path enables easy navigation:
 
