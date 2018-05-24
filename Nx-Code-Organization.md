@@ -874,7 +874,7 @@ Look for opportunities to create reusable data-access libraries. In particular, 
 
 Writing generic data-access libraries is challenging. See `aircraft/data-access` as an example example. See `apps/playground` to see how it can be used.
 
-#### How to create a Data-Access Library
+##### How to create a Data-Access Library
 
 You can create a new data-access library by running:
 
