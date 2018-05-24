@@ -119,7 +119,7 @@ Nx Workspace File Structure
 
 It is important to note that the **NgModule** names above ^ use dash-case syntax to denote the path downward from `libs/`. And the actual **NgModule** classname similarly uses upper-camelcase notations. 
 
-Consider the **NgModule** in the Feature-Work library:
+Consider the **NgModule** in the `lmo/feature-work/` library:
 
 *  Only the library public NgModule uses this convention.
 *  `lmo-feature-work.module.ts` is an **NgModule** in the `lmo` grouping directory for the `feature-work` library.
