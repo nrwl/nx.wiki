@@ -372,6 +372,49 @@ export class StoresFeatureDashboardModule {}
 
 > Note that only the library's exported, public NgModule classname conforms to our naming conventions.
 
+###### Using Custom Router Modules in Libraries
+
+While the previous sample embeds the actual Router configuration within the exported library module, this is not ideal. A best-practice is to use a separate, custom route module to encapsulate the routing configuration details.
+Let's create `dashboard-routing.module.ts`:
+
+
+```typescript
+import { NgModule } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+
+import { DashboardComponent } from './components/dashboard/dashboard.component';
+
+@NgModule({
+  imports: [
+    CommonModule,
+    RouterModule.forChild([
+      {
+        path: '',
+        component: DashboardComponent,
+        pathMatch: 'full'
+      }
+    ])
+  ]
+})
+export class DashboardRoutingModule {}
+```
+
+```typescript
+import { NgModule } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { DashboardRoutingModule } from './dashboard-routing.module';
+
+@NgModule({
+  imports: [
+    CommonModule,
+    DashboardRoutingModule
+  ]
+})
+export class StoresFeatureDashboardModule {}
+```
+
 ###### **Testing** Feature Libraries:
 
 Write integration tests exercises a feature (see `history-search.module.spec.ts`). These tests provide the most value. They are also the hardest to write. Talk to the team to find good examples you can use. Also, read the following guide on testing: [Guide on Testing](https://angular.io/guide/testing).
