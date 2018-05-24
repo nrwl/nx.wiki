@@ -594,6 +594,8 @@ These are the types of projects in the workspace:
 * shared data-access lib
 * shared util lib
 
+#### Invariants
+
 The following invariants hold:
 
 1. a **lib** cannot depend on an app
@@ -625,7 +627,7 @@ The following invariants hold:
 ```
 
 
-### Imposing Constraints on the Dependency Graph
+#### Imposing Constraints on the Dependency Graph
 
 To help with manage complexity, Nx uses code analyses to make sure projects can only depend on each other’s well-defined public API. It also allows you to declaratively impose constraints on how projects can depend on each other.
 
