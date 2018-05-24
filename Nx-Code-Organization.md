@@ -406,9 +406,8 @@ The README should identify the purpose of the library and outline the public API
 
 *  `code owner`, 
 *  visualization of the libraries usages (dependecy-graph)
-*  visualization of the dependency-constraints (which apps or libraries are authorized to USE this library).
-
-![DepGraph](https://nrwl.io/content/nx/images/dep-graph.png)
+*  visualization of the dependency-constraints (which apps or libraries are authorized to USE this library). e.g.
+  >  ![DepGraph](https://nrwl.io/content/nx/images/dep-graph.png)
 
 ###### Document Components
 
@@ -426,7 +425,7 @@ Also, read the following guide on testing:
 
 >  **It's easy** to reuse component libraries, so focus on creating more shared component libraries. 
 
-If a library is shared, document it. Include a README.md in the library.
+If a library is shared, document it and include a README.md in the library root folder.
 
 ```console
   libs/
@@ -438,6 +437,8 @@ If a library is shared, document it. Include a README.md in the library.
           lib/
             stores-feature-dashboard.module.ts
 ```
+
+<br/>
 
 ###### Types of Angular [View]  Components
 
