@@ -824,7 +824,12 @@ Look for opportunities to extract dumb components that can be reused in other co
 * flight
 * part/material
 
-Ask yourself: can I extract a dumb component that will do most of the displaying? Can it be used elsewhere? Talk to your team leads.
+Ask yourself: 
+
+1.  Can I extract a dumb component that will do most of the displaying? 
+2.  Can it be used elsewhere? 
+
+Talk to your team leads.
 
 <br/>
 
