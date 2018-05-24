@@ -698,7 +698,11 @@ With this example configuration ^ above, when we import private client code from
 ![DepConstraintsErrors](https://cdn-images-1.medium.com/max/1000/0*Ktbp7zTgDOXUF2Fo.)
 
 
-With dependency constraints, another team won’t create a dependency on your internal library. You can define which projects contain components, NgRx code, and features, so you, for instance, can disallow projects containing presentational UI components from depending on NgRx. You can define which projects are experimental and which are stable, so stable applications cannot depend on experimental projects etc.
+With dependency constraints, another team won’t create a dependency on your internal library. 
+
+You can define which projects contain components, NgRx code, and features, so you, for instance, can disallow projects containing presentational UI components from depending on NgRx. 
+
+You can define which projects are experimental and which are stable, so stable applications cannot depend on experimental projects etc.
 
 <br/>
 
