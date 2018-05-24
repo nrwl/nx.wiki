@@ -509,6 +509,9 @@ export class TicketCreatorComponent {
 }
 ```
 
+
+<br/>
+
 #### Library Type: Data-Access Library
 
 Data-access libraries may contain NgRx state management features and REST or webSocket services that function as client-side delegate layers to server tier APIs.
@@ -552,6 +555,9 @@ When using NgRx facades, developers should consider three (3) levels of APIs:
   * publish query observables as properties: observables to live NgRx store selectors 
   * public methods calls that internally dispatch actions to the NgRx store.
 *  API for your NgRx Effects: define which effects will 'run' for which NgRx action. These effects usually run asynchronous processes. Developers should review the blog [NgRx: Messaging Patterns and Techniques with Effects](https://blog.nrwl.io/ngrx-patterns-and-techniques-f46126e2b1e5).
+
+
+<br/>
 
 #### Library Type: Utility/Services Library
 
