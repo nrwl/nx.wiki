@@ -4,9 +4,7 @@ Using Nx 6.x (with Angular CLI v6.x), developers use MonoRepository featurs to s
 
 In addition to the information presented here, developers may also watch the following free video course on Nx Workspace, apps and libs: [Angular Enterprise Playbook: Nx Workspace](https://angularplaybook.com/p/nx-workspaces).
 
-<a href="https://angularplaybook.com/p/nx-workspaces" target="_blank">
-![screen shot 2018-05-24 at 3 12 02 pm](https://user-images.githubusercontent.com/210413/40511318-eac23984-5f64-11e8-8521-7725e573bcfc.png)
-</a>
+[![nx-workspace-tutorials](https://user-images.githubusercontent.com/210413/40511318-eac23984-5f64-11e8-8521-7725e573bcfc.png)](https://angularplaybook.com/p/nx-workspaces)
 
 <br>
 
