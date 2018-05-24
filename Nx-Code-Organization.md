@@ -800,7 +800,8 @@ Create a dumb/presentation component. If this component is specific to the appli
          / no                      \ yes
         /                           \
    Don't Create         Is this component specific to a particular application?
-New Component Libs       My component doesn't display any of the entities listed below.
+New Component Libs       My component doesn't display any of the entities listed 
+                          below.
                                   /       \
                                  /no        \ yes
                                /             \
