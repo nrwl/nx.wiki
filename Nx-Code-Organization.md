@@ -8,7 +8,7 @@ This document codifies heuristics, best-practices, naming conventions, and tooli
 
 - [**Code Organization Guidelines**](#code-organization-guidelines)
   * [Understanding Conventions and Organization](#understanding-conventions-and-organization)
-    * [Naming Conventions](#naming-conventions)
+    * [Module Naming Conventions](#naming-conventions)
   * [**Apps**](#apps)
   * [**Libs**](#libs)
     * [Naming conventions](#naming-conventions)
@@ -171,9 +171,9 @@ Nx Workspace File Structure
 
 <br/>
 
-#### Naming Conventions
+#### Module Naming Conventions
 
-It is important to note that the **NgModule** names above ^ use dash-case syntax to denote the path downward from `libs/`. And the actual **NgModule** classname similarly uses upper-camelcase notations. 
+It is important to note that the **NgModule** names above use dash-case syntax to denote [in the name itself] the folder structure downward from `libs/`. The actual **NgModule** classname, also, uses upper-camelcase notations to articulate its organizational structure. 
 
 Consider the **NgModule** in the `lmo/feature-work/` library:
 
