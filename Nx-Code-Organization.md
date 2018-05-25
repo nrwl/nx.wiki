@@ -629,7 +629,7 @@ export class TicketCardComponent {
 
 When using Angular Material components within custom views, a best-practice encourages developers to create a custom material module that manages the imports of the specific Angular Material component modules.
 
-The example NgModule `material.module.ts` below has been configured to load only the Material Button, Card, Icon, and ProgressBar components. 
+The example NgModule `custom-material.module.ts` below has been configured to load only the Material Button, Card, Icon, and ProgressBar components. 
 
 ```ts
 import { NgModule } from '@angular/core';
@@ -651,10 +651,10 @@ import { BidiModule } from '@angular/cdk/bidi';
      BidiModule
   ]
 })
-export class MaterialModule {}
+export class CustomMaterialModule {}
 ```
 
-Any library or app using these components [in their templates] simply imports the **MaterialModule**. When additional components are needed, only this **MaterialModule** will add the required imports and exports.
+Any library or app using these components [in their templates] simply imports the **CustomMaterialModule**. When additional components are needed, only this **CustomMaterialModule** will add the required imports and exports.
 
 <br/>
 
