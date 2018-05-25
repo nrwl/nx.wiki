@@ -35,7 +35,7 @@ Using Nx 6.x (with Angular CLI v6.x), developers use Mono-Repository features to
     - [Testing Feature Libs](#testing-feature-libraries)
     - [Testing Component Libs](#testing-angular-components)
     - [Testing Util Libs](#testing-utilities)
-  - [Developer Considerations](#when-to-create-new-libraries-and-where-should-they-be-placed)
+  - [Developer Considerations](#developer-considerations)
     - [1) Do you need a Feature Library?](#1a-do-you-need-a-feature-library-)
     - [2) Do you need a Component Libraries?](#2a-do-you-need-a-component-libraries)
     - [3) Do you need a Data-Access Libraries?](#3a-do-you-need-a-data-access-libraries)
@@ -362,15 +362,6 @@ Some shared libraries are used across most applications (e.g., `common-ui/compon
 Sometimes, it is not easy to see if a library should be shared or not. See the decision trees below for some guidance.
 
 
-##### Testing
-
-Different library types require different tests.
-
-* Component libraries should have isolated tests exercising individual components.
-* Data-access libraries should have isolated tests exercising effects and reducers. Effects, reducers, and selectors all require different types of test.
-* Feature libraries should have integration tests.
-
->  Feature libraries integration tests are by far the most important ones. They ensure apps actually work.
 
 ##### Naming conventions
 
@@ -482,14 +473,6 @@ export class StoresFeatureDashboardModule {}
 
 For this library `libs/store/feature-dashboard`, our `dashboard-routing.module.ts` is not part of the public API since it will not be listed in the `index.ts` barrel. This means our `dashboard-routing.module.ts` is effectively private within our library.
 
-###### **Testing** Feature Libraries:
-
-Write integration tests exercises a feature (see `history-search.module.spec.ts`). These tests provide the most value. They are also the hardest to write. Talk to the team to find good examples you can use. Also, read the following guide on testing: [Guide on Testing](https://angular.io/guide/testing).
-
-
-[![angular_testing](https://user-images.githubusercontent.com/210413/40511548-b20b300e-5f65-11e8-85ec-b3c2a23d78c7.png)](https://angular.io/guide/testing)
-
-</a>
 
 ----
 
@@ -550,18 +533,6 @@ This is an example of a well-documented component: [Autocomplete](https://github
 Why should this be required?  With documented public methods and properties, documentation generation is possible using tools such as [compodoc](https://github.com/compodoc/compodoc).
 
 [![compodoc](https://user-images.githubusercontent.com/210413/40515311-e8a1a272-5f71-11e8-951b-0bf4b9a8aa9b.png)](https://github.com/compodoc/compodoc)
-
-###### **Testing** Angular Components:
-
-Test components in the integration fashion as described here: 
-
-*  [Testing Angular Components](https://blog.nrwl.io/essential-angular-testing-192315f8be9b). 
-  
-Also, read the following guide on testing: 
-
-*  [Guide on Testing](https://angular.io/guide/testing).
-
->  **It's easy** to reuse component libraries, so focus on creating more shared component libraries. 
 
 If a library is shared, document it and include a README.md in the library root folder.
 
@@ -746,9 +717,6 @@ A utility contains common utilities/services used by many libraries.
 export { navigateToPage } from './src/navigate-to-page';
 export { HttpMockBackend } from './src/http-mock-backend';
 ```
-##### **Testing** Utilities:
-
-How to test utilities depends on the type of the utility. Isolated tests tend to work well with pure typescript utilities. Integration tests work well with Angular utilities. Read the following guide on testing: [Guide on Testing](https://angular.io/guide/testing).
 
 <br/>
 
@@ -882,9 +850,46 @@ You can define which projects are experimental and which are stable, so stable a
 
 ---
 
-### When to Create New Libraries and Where Should They Be Placed?
+##### Testing
 
-It's not easy to decide where your code should live or if should it be shared or not. The following decision trees can be helpful when deciding which libary to update or create.
+Different library types require different tests.
+
+* Component libraries should have isolated tests exercising individual components.
+* Data-access libraries should have isolated tests exercising effects and reducers. Effects, reducers, and selectors all require different types of test.
+* Feature libraries should have integration tests.
+
+>  Feature libraries integration tests are by far the most important ones. They ensure apps actually work.
+
+###### **Testing** Feature Libraries:
+
+Write integration tests exercises a feature (see `history-search.module.spec.ts`). These tests provide the most value. They are also the hardest to write. Talk to the team to find good examples you can use. Also, read the following guide on testing: [Guide on Testing](https://angular.io/guide/testing).
+
+
+[![angular_testing](https://user-images.githubusercontent.com/210413/40511548-b20b300e-5f65-11e8-85ec-b3c2a23d78c7.png)](https://angular.io/guide/testing)
+
+###### **Testing** Angular Components:
+
+Test components in the integration fashion as described here: 
+
+*  [Testing Angular Components](https://blog.nrwl.io/essential-angular-testing-192315f8be9b). 
+  
+Also, read the following guide on testing: 
+
+*  [Guide on Testing](https://angular.io/guide/testing).
+
+>  **It's easy** to reuse component libraries, so focus on creating more shared component libraries. 
+
+##### **Testing** Utilities:
+
+How to test utilities depends on the type of the utility. Isolated tests tend to work well with pure typescript utilities. Integration tests work well with Angular utilities. Read the following guide on testing: [Guide on Testing](https://angular.io/guide/testing).
+
+<br/>
+
+---
+
+### Developer Considerations
+
+It's not easy to decide where your code should live or if should it be shared or not. The following decision trees can be helpful when deciding which library to update or create.
 
 <br/>
 
