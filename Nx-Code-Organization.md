@@ -2,12 +2,6 @@
 
 Using Nx 6.x (with Angular CLI v6.x), developers use Mono-Repository features to split applications into multiple libraries; organized as feature and shared/reusable libraries. 
 
-In addition to the information presented here, developers may also watch the following free video course on Nx Workspace, apps and libs: [Angular Enterprise Playbook: Nx Workspace](https://angularplaybook.com/p/nx-workspaces).
-
-[![nx-workspace-tutorials](https://user-images.githubusercontent.com/210413/40511318-eac23984-5f64-11e8-8521-7725e573bcfc.png)](https://angularplaybook.com/p/nx-workspaces)
-
-<br>
-
 ## Table of Contents
 
 - [Code Organization Guidelines](#code-organization-guidelines)
@@ -55,6 +49,13 @@ In addition to the information presented here, developers may also watch the fol
 <br/>
 
 ----
+
+<br/>
+
+In addition to the information presented here, developers may also watch the following free video course on Nx Workspace, apps and libs: [Angular Enterprise Playbook: Nx Workspace](https://angularplaybook.com/p/nx-workspaces).
+
+[![nx-workspace-tutorials](https://user-images.githubusercontent.com/210413/40511318-eac23984-5f64-11e8-8521-7725e573bcfc.png)](https://angularplaybook.com/p/nx-workspaces)
+
 
 <br/>
 
