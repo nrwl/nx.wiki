@@ -48,7 +48,7 @@ Nx Workspace File Structure
           lib/
             stores-feature-picking.module.ts
 
-    lmo/        <--  grouping folder only 
+    lmo/                              <--  grouping folder only 
       feature-work/
         src/
           index.ts
@@ -66,7 +66,7 @@ Nx Workspace File Structure
 
       data-access/
 
-    picking/        <--  grouping folder only 
+    picking/                           <--  grouping folder only 
       components/
         src/
           index.ts
@@ -78,7 +78,7 @@ Nx Workspace File Structure
           lib/
             picking-data-access.module.ts
 
-    flight/        <--  grouping folder only 
+    flight/                            <--  grouping folder only 
       components/
         src/
           index.ts
@@ -90,7 +90,7 @@ Nx Workspace File Structure
           lib/
             flight-data-access.module.ts
 
-    core/          <--  grouping folder only 
+    core/                               <--  grouping folder only 
       testing/
         src/
           index.ts
@@ -106,7 +106,7 @@ Nx Workspace File Structure
           index.ts
           lib/
 
-    common-ui/    <--  grouping folder only 
+    common-ui/                          <--  grouping folder only 
       components/
         src/
           index.ts
