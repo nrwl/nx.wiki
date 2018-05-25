@@ -123,7 +123,6 @@ It is important to note that the **NgModule** names above ^ use dash-case syntax
 
 Consider the **NgModule** in the `lmo/feature-work/` library:
 
-*  Only the library public NgModule uses this convention.
 *  `lmo-feature-work.module.ts` is an **NgModule** in the `lmo` grouping directory for the `feature-work` library.
 *  `lmo-feature-work.module.ts` also exports a class using the upper-camelcase notation: 
    ```ts
@@ -135,6 +134,7 @@ Consider the **NgModule** in the `lmo/feature-work/` library:
    export class LmoFeatureWorkModule {  
    }
    ```
+*  Note that only the library's public NgModule uses this convention.
 
 
 
