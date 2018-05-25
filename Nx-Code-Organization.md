@@ -12,7 +12,7 @@ Using Nx 6.x (with Angular CLI v6.x), developers use Mono-Repository features to
         * [Testing](#testing)
         * [Naming conventions](#naming-conventions)
       - [Library Type: Feature Library](#library-type-feature-library)
-          + [Example - Feature Library Module:](#example-feature-library-module)
+          + [Example - Feature Library Module:](#example---feature-library-module)
           + [Using Custom Router Modules in Libraries](#using-custom-router-modules-in-libraries)
           + [**Testing** Feature Libraries:](#testing-feature-libraries)
     + [Library Type: Component Library](#library-type-component-library)
