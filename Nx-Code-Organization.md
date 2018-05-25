@@ -4,6 +4,8 @@ Using Nx 6.x (with Angular CLI v6.x), developers use mono-repository features to
 
 This document codifies heuristics, best-practices, naming conventions, and tooling useful for organizing your Angular code in a mono-repository.
 
+> Developers should note that the structures and files recommended here are for Angular CLI 6. Angular CLI 1.7.4 uses slightly different configurations and formats.
+
 ## Table of Contents
 
 - [**Code Organization Guidelines**](#code-organization-guidelines)
@@ -742,8 +744,6 @@ When creating lazy-loaded libraries, you need to add an entry to the **`tsconfig
 
 ```json
 {
-  . . .
-
   "include": [
       "**/*.ts"
       /* add all lazy-loaded libraries here: "../../../libs/my-lib/index.ts" */
