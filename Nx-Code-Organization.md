@@ -231,7 +231,9 @@ export class AppModule {}
 In other words, every app is a binary. It defines how to build the artifacts that will be shipped to the user. If we have two separate targets (say desktop and mobile), we might have two separate apps. In other common case is to create a separate app for the downgrade scenario.
 
 
-Applications can be organized in parent grouping folders. In our workspace example, however, we do not use grouping folders for applications. The three (3) applications are organized in a flat format:
+Applications can be organized in parent grouping folders. 
+
+In our workspace example, however, we do not use grouping folders for applications. The three (3) applications are organized in a flat format:
 
 ```console
   apps/
