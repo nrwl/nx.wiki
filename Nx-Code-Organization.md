@@ -732,7 +732,7 @@ export { HttpMockBackend } from './src/http-mock-backend';
 
 When using the Nx schematics to create libraries, developers have several **power** options. Most of these options are identical to the ones supported by the default CLI library, but the following are new or different.
 
-The **`--lazy`** flag is especially important for define/build lazy-loaded libraries.
+The **`--lazy`** flag is especially important to create lazy-loaded libraries.
 
 Sample Usages: 
 
