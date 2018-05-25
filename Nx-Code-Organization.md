@@ -21,7 +21,7 @@ Using Nx 6.x (with Angular CLI v6.x), developers use Mono-Repository features to
           + [Documenting Libraries](#documenting-libraries)
           + [Document Components](#document-components)
           + [**Testing** Angular Components:](#testing-angular-components)
-          + [Types of Angular Components](#types-of-angular-view-components)
+          + [Types of Angular Components](#types-of-angular-view--components)
         * [ticket-card.component.ts](#ticket-cardcomponentts)
         * [ticket-create.component.ts](#ticket-createcomponentts)
         * [Custom Material Module](#custom-material-module)
