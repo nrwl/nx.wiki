@@ -246,13 +246,13 @@ In our workspace example, however, we do not use grouping folders for applicatio
 
 ## Libs
 
-Libs are not binaries. They are similar to node modules or nuget packages... or can be just a grouping of Typescript code not intended for distribution as a standalone/published package.
+Libs are not binaries. They are similar to node modules or nuget packages... They can be published to NPM or they can be bundled with a deployed application.
 
 Our `apps` composed UI and services using 1..n libraries. 
 
 >  Libs are included into the apps when we bundle the apps. 
 
-The purpose of having libs is to partition your code into smaller units that are easier to maintain and promote code reuse. With Angular CLI 6.x, libraries can be use within `/apps` applications or even be bundled and deployed to NPM as a stand-alone package.
+The purpose of having libs is to partition your code into smaller units that are easier to maintain and promote code reuse. With Angular CLI 6.x, libraries can be used within `/apps` applications or even be bundled and deployed to NPM as a stand-alone package.
 
 
 Some libraries are used only by a particular app (e.g., lmo) and should go into the appropriate directory (e.g., `libs/lmo`). We call them  "app-specific". Even though such libraries can be used in more than one place, the goal of creating them is not code reuse, but factoring the application into well-defined modules to simplify the application's maintenance.
@@ -289,7 +289,6 @@ Most app-specific libraries can be categorized in the following way:
 * **Component library**: contains only presentational components.
 * **Feature-State**: contains ngrx state management files and logic specific to a feature.
 * **Data-access library**: contains an HTTPClient setup for fetching and maintaining data.
-* **Core Library**: fundamental classes and ngModules important for other libraries
 * **Utility library**: contains utilities; may not include an ngModule if DI providers are not needed
 
 <br/>
@@ -534,12 +533,20 @@ TsLint rules have been configure to display errors for such violations.
 
 ###### Documenting Libraries
 
-The README should identify the purpose of the library and outline the public API for the library. The document may also include other details such as:
+Libraries have CodeOwners, Dependencies, and Dependency constraints. 
 
-*  who is the codeowner, 
-*  visualization of the libraries usages (dependecy-graph)
-*  visualization of the dependency-constraints (which apps or libraries are authorized to USE this library). e.g.
-  >  ![DepGraph](https://nrwl.io/content/nx/images/dep-graph.png)
+1) CodeOwners should be listed in a location useful to the Git SCM tools.
+2) The visualization of Library Dependency graphs can be easily, dynamically generated using:
+
+```console
+npm dep-graph
+```
+
+![DepGraph](https://nrwl.io/content/nx/images/dep-graph.png)
+
+3) Library dependency constraints are configured in `angular.json`; @see details [Imposing Constraints on the Dependency Graph](#imposing-constraints-on-the-dependency-graph).
+
+> A visualization of the constraints is not yet available.
 
 <br/>
 
