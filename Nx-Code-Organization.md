@@ -140,7 +140,10 @@ Consider the **NgModule** in the `lmo/feature-work/` library:
 
 ## Apps
 
-Apps configure dependency injection and wire up libraries by using the router. They should not contain any components, services, or business logic. Libraries contain all of these. All `.forRoot` calls should be in `apps`. All `.forFeature` calls should be in `libs`. 
+Apps configure dependency injection and wire up libraries by using the router. They should not contain any components, services, or business logic. Libraries contain all of these. 
+
+*  All `.forRoot` calls should be in `apps`. 
+*  All `.forFeature` calls should be in `libs`. 
 
 An example of an app module:
 
