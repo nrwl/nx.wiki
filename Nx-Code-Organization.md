@@ -11,7 +11,7 @@ This document codifies heuristics, best-practices, naming conventions, and tooli
     * [Module Naming Conventions](#module-naming-conventions)
   * [**Apps**](#apps)
   * [**Libs**](#libs)
-    * Library Types
+    * [Library Types](#library-type-feature-library)
       * [1) Feature Library](#library-type-feature-library)
         - [Example Module](#example---feature-library-module)
         - [Using Custom Router Modules in Libraries](#using-custom-router-modules-in-libraries)
