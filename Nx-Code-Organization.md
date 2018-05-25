@@ -10,7 +10,7 @@ In addition to the information presented here, developers may also watch the fol
 
 ## Understanding Conventions and Organization
 
-Below is a sample Nx *Workspace* structure... one that will be used to explore conventions and usages in this guidelines document. 
+Below is a sample Nx *Workspace* structure... one that will be used in this guidelines document to explore conventions and usages. 
 
 > Note that the specific names of the apps and library groups and libraries are irrelevant. Rather the tree structure denotes relationships and encourages organizational patterns based on conventions.
 
