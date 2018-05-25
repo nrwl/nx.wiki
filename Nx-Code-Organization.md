@@ -343,7 +343,7 @@ Most of the components in such a library are smart components that interact with
             stores-feature-dashboard.module.ts
 ```
 
-###### Example -Feature Library Module:
+###### Example - Feature Library Module:
 
 
 ```typescript
@@ -401,17 +401,19 @@ import { DashboardComponent } from './components/dashboard/dashboard.component';
 export class DashboardRoutingModule {}
 ```
 
-And now our library's public NgModule is leaner and more concise:
+And now our `/libs/store/feature-dashboard` library's public NgModule **`StoresFeatureDashboardModule`** is leaner and more concise:
 
 ```typescript
 import { NgModule } from '@angular/core';
-import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+
 import { DashboardRoutingModule } from './dashboard-routing.module';
 
 @NgModule({
   imports: [
     CommonModule,
+    RouterModule,
     DashboardRoutingModule
   ]
 })
