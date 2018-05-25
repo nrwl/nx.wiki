@@ -31,7 +31,7 @@ Using Nx 6.x (with Angular CLI v6.x), developers use Mono-Repository features to
       - [Invariants](#invariants)
       - [Imposing Constraints on the Dependency Graph](#imposing-constraints-on-the-dependency-graph)
       - [Rules with tsLInt](#tslint-rules)
-  - [Testing]#testing
+  - [Testing](#testing)
     - [Testing Feature Libs](#testing-feature-libraries)
     - [Testing Component Libs](#testing-angular-components)
     - [Testing Util Libs](#testing-utilities)
