@@ -215,12 +215,13 @@ For instance, `lmo` and `lmo-wall` are two separate apps that can use the same s
 
 Most app-specific libraries can be categorized in the following way:
 
-* **Feature library**: contains a router configuration for a particular application section. Most of the components in such a library are smart components that interact with the NgRx Store. This type of library also contains most of the application logic, validation etc. **Feature libraries are almost always app-specific.**
+* **Feature library**: contains a router configuration for a particular application section. Most of the components in such a library are smart components that interact with the NgRx Store. This type of library also contains most of the application logic, validation etc. 
+   >  Feature libraries are almost always app-specific.
 * **Component library**: contains only presentational components.
 * **Feature-State**: contains ngrx state management files and logic specific to a feature.
-* **Data-access library**: contains an ngrx setup responsible for fetching and maintaining data.
-* **Utility library**: contains utilities; may not include an ngModule if DI providers are not needed
+* **Data-access library**: contains an HTTPClient setup for fetching and maintaining data.
 * **Core Library**: fundamental classes and ngModules important for other libraries
+* **Utility library**: contains utilities; may not include an ngModule if DI providers are not needed
 
 <br/>
 
