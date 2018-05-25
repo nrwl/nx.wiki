@@ -8,10 +8,9 @@ This document codifies heuristics, best-practices, naming conventions, and tooli
 
 - [**Code Organization Guidelines**](#code-organization-guidelines)
   * [Understanding Conventions and Organization](#understanding-conventions-and-organization)
-    * [Module Naming Conventions](#naming-conventions)
+    * [Module Naming Conventions](#module-naming-conventions)
   * [**Apps**](#apps)
   * [**Libs**](#libs)
-    * [Naming conventions](#naming-conventions)
     * [1) Feature Library](#library-type-feature-library)
       - [Example Module](#example---feature-library-module)
       - [Using Custom Router Modules in Libraries](#using-custom-router-modules-in-libraries)
@@ -315,9 +314,9 @@ In the example above, the following libraries are app-specific:
 
 ```
 
-> Notice the NgModule names above are conformant to their lib path; @see [Naming Conventions](https://github.com/nrwl/nx/wiki/Nx-Code-Organization#naming-conventions) for details.
+> Notice the NgModule names above are conformant to their lib path; @see [Naming Conventions](https://github.com/nrwl/nx/wiki/Nx-Code-Organization#module-naming-conventions) for details.
 
-Matching the exported module class naming to the library path enables easy navigation:
+See how the exported module class name matches the library path; which enables easy navigation:
 
 *  `export class StoresFeatureDashboardModule {}`
 *  `export class StoresFeaturePickingModule {}`
