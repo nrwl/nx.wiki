@@ -40,14 +40,14 @@ Using Nx 6.x (with Angular CLI v6.x), developers use Mono-Repository features to
         - [1) Do you need a Feature Library?](#1a-do-you-need-a-feature-library-)
         - [2) Do you need a Component Libraries?](#2a-do-you-need-a-component-libraries)
         - [3) Do you need a Data-Access Libraries?](#3a-do-you-need-a-data-access-libraries)
-        - [4) Creating a Utils Library?](#4-creating-a-utils-library)
+        - [4) Should I build a app-specific or a shared library?](#should-i-build-a-app-specific-or-a-shared-library)
       - [Quick How-To](#quick-how-to)
         - [1) How to create a Feature Library](#1b-how-to-create-a-feature-library)
         - [2) How to create a Component Library](#2b-how-to-create-a-component-library)
         - [3) How to create a Data-Access Library](#3b-how-to-create-a-data-access-library)
-        - [4) Extracting a feature lib from an app](#extracting-a-feature-lib-from-an-app)
-        - [5) Should I build a app-specific or a shared library?](#should-i-build-a-app-specific-or-a-shared-library)
-
+        - [4) Creating a Utils Library?](#4-creating-a-utils-library)
+        - [5) Extracting a feature lib from an app](#extracting-a-feature-lib-from-an-app)
+        
 <br/>
 
 ----
