@@ -194,7 +194,7 @@ Libraries can be organized in parent grouping folders. Consider the grouping `fl
 
 ## Libs
 
-Libs are not binaries. They are similar to node modules or nuget packages.
+Libs are not binaries. They are similar to node modules or nuget packages... or can be just a grouping of Typescript code not intended for distribution as a standalone/published package.
 
 Our `apps` composed UI and services using 1..n libraries. Libs are included into the apps when we bundle the apps. The purpose of having libs is to partition your code into smaller units that are easier to maintain and promote code reuse. With Angular CLI 6.x, libraries can be use within `/apps` applications or bundled and deployed to npm as a stand-alone package.
 
@@ -214,7 +214,7 @@ For instance, `lmo` and `lmo-wall` are two separate apps that can use the same s
 Most app-specific libraries can be categorized in the following way:
 
 * **Feature library**: contains a router configuration for a particular application section. Most of the components in such a library are smart components that interact with the NgRx Store. This type of library also contains most of the application logic, validation etc. **Feature libraries are almost always app-specific.**
-* **Component library**: contains only presentational/dumb components.
+* **Component library**: contains only presentational components.
 * **Feature-State**: contains ngrx state management files and logic specific to a feature.
 * **Data-access library**: contains an ngrx setup responsible for fetching and maintaining data.
 * **Utility library**: contains utilities; may not include an ngModule if DI providers are not needed
@@ -270,7 +270,7 @@ Matching the exported module class naming to the library path enables easy navig
 
 Ideally, most of our app-specific libraries are feature libraries. In addition to app-specific libraries, the workspace contains shared libraries.
 
-* **Component library**. It contains only presentational/dumb components that can be used across many applications.
+* **Component library**. It contains only presentational components that can be used across many applications.
 * **Data-access library**.  It contains an ngrx setup responsible for fetching and maintaining data used across many applications.
 * **Utility library**. It contains common utilities used by many libraries and applications.
 
@@ -442,7 +442,10 @@ Write integration tests exercises a feature (see `history-search.module.spec.ts`
 
 ### Library Type: Component Library
 
-A component library contains **dumb/presentational** components. An app-specific component library contains the components specific to a particular application (or a few very closely connected applications). A shared component library contains components used in multiple applications or across many business functions.
+A component library contains **presentational** components.
+
+*  An app-specific component library contains the components specific to a particular application (or a few very closely connected applications). 
+*  A shared component library contains components used in multiple applications or across many business functions.
 
 **Name Convention**: components or components-* (e.g., components-buttons).
 
@@ -525,16 +528,23 @@ If a library is shared, document it and include a README.md in the library root 
 Angular Best practices recommend building your application libraries with two (2) types of view components:
 
 *  Smart Components
-*  Presentational (aka Dumb) Components
+*  Presentational Components (aka *dumb*) 
 
-What are **Dumb/presentational** components?:
+What are **Presentational** components?:
 
-Dumb components have no or very little business logic. They mostly rely on inputs and outputs to communicate with the outside world. Dumb components only: 
+Presentational components have no or very little business logic. They mostly rely on inputs and outputs to communicate with the outside world. 
+
+Presentational components only: 
 
 *  render data in a presentational format (e.g., display a user ticket), and
 *  announce user interactions using outputs 
 
-Dumb components are fully generic/domain-agnostic (e.g,. data-table), some are not (e.g, log-book-table). Dumb components are highly reusable and are the easiest to test
+Presentational components are 
+
+*  my be fully generic/domain-agnostic (e.g,. data-table), why some have a domain-context (e.g, log-book-table). 
+*  are highly reusable and are the easiest to test
+
+Consider the `TicketCard` presentational component below:
 
 ##### ticket-card.component.ts
 
@@ -565,7 +575,7 @@ export class TicketCardComponent {
 }
 ```
 
-Smart components manage or delegate business logic and use DI to inject services. Smart components have child instances of dumb components:
+Smart components manage or delegate business logic and use DI to inject services. Smart components have child instances of presentational components:
 
 ##### ticket-create.component.ts
 
@@ -881,9 +891,9 @@ Here is another common question: "Should I Create/Update Component Library?"
 
 Again, ask yourself:
 
-* Can I extract some of the functionality into components with only inputs and outputs (i.e., dumb components)?
+* Can I extract some of the functionality into components with only inputs and outputs (i.e., presentational components)?
 
-Create a dumb/presentation component. If this component is specific to the application you are working on, add it to a component library in that appropriate directory. If no suitable component library exists, create a new component library in that directory. If this component can be used across applications, add it to a shared library. If it is shared, document it and add more tests.
+Create a presentation component. If this component is specific to the application you are working on, add it to a component library in that appropriate directory. If no suitable component library exists, create a new component library in that directory. If this component can be used across applications, add it to a shared library. If it is shared, document it and add more tests.
 
 ```console
     Adding a component that depends only on inputs and outputs?
@@ -904,7 +914,7 @@ New Component Libs       My component doesn't display any of the entities listed
          Shared Lib        Shared Lib        App-Specific Lib  App-Specific Lib
 ```
 
-Look for opportunities to extract dumb components that can be reused in other contexts. In particular, if you are displaying one of the following:
+Look for opportunities to extract presentational components that can be reused in other contexts. In particular, if you are displaying one of the following:
 
 * fleet
 * aircraft
@@ -917,7 +927,7 @@ Look for opportunities to extract dumb components that can be reused in other co
 
 Ask yourself (and talk to your team leads): 
 
-1.  Can I extract a dumb component that will do most of the displaying? 
+1.  Can I extract a presentational component that will do most of the displaying? 
 2.  Can it be used elsewhere? 
 
 #### 2b) How to create a Component Library
