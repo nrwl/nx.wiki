@@ -28,7 +28,7 @@ Using Nx 6.x (with Angular CLI v6.x), developers use Mono-Repository features to
       - [Library Type: Data-Access Library](#library-type--data-access-library)
           + [Example Data-Access Library Module](#example-data-access-library-module)
       - [Library Type: Utility/Services Library](#library-type-utilityservices-library)
-        * [Example - Utility Library Index File (aka Barrel)](#example---utility-library-index-file-aka-barrel)
+        * [Example - Utility Library Public API](#example---utility-library-index-file-aka-barrel)
         * [Testing Utilities](#testing-utilities)
     + [Dependencies](#dependencies)
       - [Invariants](#invariants)
