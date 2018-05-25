@@ -730,7 +730,11 @@ export { HttpMockBackend } from './src/http-mock-backend';
 ### Lazy Loading Libraries
 
 
-When using the Nx schematics to create libraries, developers have several **power** options. Most of these options are identical to the ones supported by the default CLI library, but the following are new or different: 
+When using the Nx schematics to create libraries, developers have several **power** options. Most of these options are identical to the ones supported by the default CLI library, but the following are new or different.
+
+The **`--lazy`** flag is especially important for define/build lazy-loaded libraries.
+
+Sample Usages: 
 
 *  `ng generate lib mylib --directory=myteam` will create a new application in libs/myteam/mylib.
 *  `ng generate lib mylib --routing` will configure the lib's NgModule to wire up routing to be loaded eagerly.
