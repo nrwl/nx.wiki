@@ -818,7 +818,7 @@ It's not easy to decide where your code should live or if should it be shared or
 
 <br/>
 
-#### 1) Creating Feature Libraries
+#### 1a) Do you need a Feature Library ?
 
 Here is a common question: "Should I Create/Update Feature Library?".
 
@@ -846,7 +846,7 @@ Create a new feature library or modify an existing feature library. All (most) f
 
 <br/>
 
-#### 2) How to create a Feature Library
+#### 1b) How to create a Feature Library
 
 You can create a new feature library by running:
 
@@ -872,7 +872,7 @@ npm run workspace-schematic
 
 <br/>
 
-#### 3) Creating Component Libraries
+#### 2a) Do you need a Component Libraries
 
 Here is another common question: "Should I Create/Update Component Library?"
 
@@ -921,7 +921,7 @@ Talk to your team leads.
 
 <br/>
 
-#### 4) How to create a Component Library
+#### 2b) How to create a Component Library
 
 You can create a new component library by running:
 
@@ -944,7 +944,7 @@ The library will be created and configured properly (all the tags will be set co
 
 <br/>
 
-#### 5) Creating Data-Access Libraries
+#### 3a) Do you need a Data-Access Libraries
 
 For the qeustion: "Should I Create/Update Data-Access Library?"
 
@@ -984,7 +984,7 @@ Look for opportunities to create reusable data-access libraries. In particular, 
 
 Writing generic data-access libraries is challenging. See `aircraft/data-access` as an example example. See `apps/playground` to see how it can be used.
 
-##### How to create a Data-Access Library
+#### 3b) How to create a Data-Access Library
 
 You can create a new data-access library by running:
 
@@ -1014,7 +1014,7 @@ npm run workspace-schematic
 <br/>
 
 
-#### 6) Creating a Utils Library
+#### 4) Creating a Utils Library
 
 To create/update, You can create a new utils library by running:
 
