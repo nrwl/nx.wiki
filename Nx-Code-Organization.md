@@ -742,7 +742,7 @@ When using the Nx schematics to create libraries, developers have several **powe
 
 When creating lazy-loaded libraries, you need to add an entry to the **`tsconfig.app.json`** file of the parent module app, so TypeScript knows to build it as well:
 
-```json
+```console
 {
   "include": [
       "**/*.ts"
