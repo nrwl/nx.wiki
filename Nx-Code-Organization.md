@@ -36,16 +36,17 @@ Using Nx 6.x (with Angular CLI v6.x), developers use Mono-Repository features to
     - [Testing Component Libs](#testing-angular-components)
     - [Testing Util Libs](#testing-utilities)
   - [Developer Considerations](#developer-considerations)
-    - [1) Do you need a Feature Library?](#1a-do-you-need-a-feature-library-)
-    - [2) Do you need a Component Libraries?](#2a-do-you-need-a-component-libraries)
-    - [3) Do you need a Data-Access Libraries?](#3a-do-you-need-a-data-access-libraries)
+    - [1) Do you need a Feature Library?](#1-do-you-need-a-feature-library-)
+    - [2) Do you need a Component Libraries?](#2-do-you-need-a-component-libraries)
+    - [3) Do you need a Data-Access Libraries?](#3-do-you-need-a-data-access-libraries)
     - [4) Should I build a app-specific or a shared library?](#should-i-build-a-app-specific-or-a-shared-library)
   - [Quick How-To(s)](#quick-how-to)
-    - [1) How to create a Feature Library](#1b-how-to-create-a-feature-library)
-    - [2) How to create a Component Library](#2b-how-to-create-a-component-library)
-    - [3) How to create a Data-Access Library](#3b-how-to-create-a-data-access-library)
+    - [1) How to create a Feature Library](#1-how-to-create-a-feature-library)
+    - [2) How to create a Component Library](#2-how-to-create-a-component-library)
+    - [3) How to create a Data-Access Library](#3-how-to-create-a-data-access-library)
     - [4) Create a Utils Library](#4-creating-a-utils-library)
-    - [5) Extracting a Feature lib from an app](#extracting-a-feature-lib-from-an-app)
+    - [5) Extracting a Feature lib from an app](#5extracting-a-feature-lib-from-an-app)
+    - [6) Should I build a app-specific or a shared library?]()
         
 <br/>
 
@@ -893,7 +894,7 @@ It's not easy to decide where your code should live or if should it be shared or
 
 <br/>
 
-#### 1a) Do you need a Feature Library ?
+#### 1) Do you need a Feature Library ?
 
 Here is a common question: "Should I Create/Update Feature Library?".
 
@@ -919,33 +920,11 @@ Create a new feature library or modify an existing feature library. All (most) f
                           App-Specific Lib    Feature-Specific Lib
 ```
 
-#### 1b) How to create a Feature Library
-
-You can create a new feature library by running:
-
-```console
-npm run workspace-schematic 
-    -- feature-lib feature-main 
-    --directory=safe 
-    --shared=false
-```
-
-The library will be created and configured properly (all the tags will be set correctly). By default the directory indicates the app name, but we can pass it separately, like this:
-
-```console
-npm run workspace-schematic 
-    -- feature-lib feature-main 
-    --directory=logbook 
-    --app=safe 
-    --shared=false
-```
-
->  See `tools/schematics/feature-lib/schema.json` for more information about the available flags.
 
 
 <br/>
 
-#### 2a) Do you need a Component Libraries
+#### 2) Do you need a Component Libraries
 
 Here is another common question: "Should I Create/Update Component Library?"
 
@@ -990,30 +969,9 @@ Ask yourself (and talk to your team leads):
 1.  Can I extract a presentational component that will do most of the displaying? 
 2.  Can it be used elsewhere? 
 
-#### 2b) How to create a Component Library
-
-You can create a new component library by running:
-
-```console
-npm run workspace-schematic 
-    -- components-lib components 
-    --directory=safe 
-    --shared=false
-
-npm run workspace-schematic 
-    -- components-lib components-shared 
-    --directory=common-ui 
-    --shared=true
-```
-
-The library will be created and configured properly (all the tags will be set correctly).
-
->  See `tools/schematics/components-lib/schema.json` for more information about the available flags.
-
-
 <br/>
 
-#### 3a) Do you need a Data-Access Libraries
+#### 3) Do you need a Data-Access Libraries
 
 For the qeustion: "Should I Create/Update Data-Access Library?"
 
@@ -1053,7 +1011,60 @@ Look for opportunities to create reusable data-access libraries. In particular, 
 
 Writing generic data-access libraries is challenging. See `aircraft/data-access` as an example example. See `apps/playground` to see how it can be used.
 
-#### 3b) How to create a Data-Access Library
+<br/>
+
+
+
+----
+
+<br/>
+
+### Quick How-To
+
+#### 1) How to create a Feature Library
+
+You can create a new feature library by running:
+
+```console
+npm run workspace-schematic 
+    -- feature-lib feature-main 
+    --directory=safe 
+    --shared=false
+```
+
+The library will be created and configured properly (all the tags will be set correctly). By default the directory indicates the app name, but we can pass it separately, like this:
+
+```console
+npm run workspace-schematic 
+    -- feature-lib feature-main 
+    --directory=logbook 
+    --app=safe 
+    --shared=false
+```
+
+>  See `tools/schematics/feature-lib/schema.json` for more information about the available flags.
+
+#### 2) How to create a Component Library
+
+You can create a new component library by running:
+
+```console
+npm run workspace-schematic 
+    -- components-lib components 
+    --directory=safe 
+    --shared=false
+
+npm run workspace-schematic 
+    -- components-lib components-shared 
+    --directory=common-ui 
+    --shared=true
+```
+
+The library will be created and configured properly (all the tags will be set correctly).
+
+>  See `tools/schematics/components-lib/schema.json` for more information about the available flags.
+
+#### 3) How to create a Data-Access Library
 
 You can create a new data-access library by running:
 
@@ -1078,11 +1089,6 @@ npm run workspace-schematic
 
 >  See `tools/schematics/data-access-lib/schema.json` for more information about the available flags.
 
-
-
-<br/>
-
-
 #### 4) Creating a Utils Library
 
 To create/update, You can create a new utils library by running:
@@ -1100,13 +1106,7 @@ The library will be created and configured properly (all the tags will be set co
 
 <br/>
 
-----
-
-<br/>
-
-### Quick How-To
-
-#### Extracting a feature lib from an app
+#### 5) Extracting a feature lib from an app
 
 The process of extracting of an app-specific lib looks like this:
 
@@ -1118,7 +1118,7 @@ The process of extracting of an app-specific lib looks like this:
 * Replace `BrowserModule` with `CommonModule` in the feature lib. BrowserModule can only be imported once, and it should be done at the app level.
 * Create an integration test that exercises the new module without requiring the containing app.
 
-#### Should I build a app-specific or a shared library?
+#### 6) Should I build a app-specific or a shared library?
 
 You should seriously consider creating a shared library if you are dealing with one of the following:
 
