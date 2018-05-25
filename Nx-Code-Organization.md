@@ -656,7 +656,7 @@ import { BidiModule } from '@angular/cdk/bidi';
 export class CustomMaterialModule {}
 ```
 
-Any library or app using these components [in their templates] simply imports the **CustomMaterialModule**. When additional components are needed, only this **CustomMaterialModule** will add the required imports and exports.
+Any library or app using these components [in their templates] simply imports the **CustomMaterialModule**. When additional components are needed, only this **`CustomMaterialModule`** will be modified to add the required imports and exports.
 
 <br/>
 
