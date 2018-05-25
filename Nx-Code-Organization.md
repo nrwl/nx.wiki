@@ -196,9 +196,11 @@ Libraries can be organized in parent grouping folders. Consider the grouping `fl
 
 Libs are not binaries. They are similar to node modules or nuget packages... or can be just a grouping of Typescript code not intended for distribution as a standalone/published package.
 
-Our `apps` composed UI and services using 1..n libraries. Libs are included into the apps when we bundle the apps. The purpose of having libs is to partition your code into smaller units that are easier to maintain and promote code reuse. With Angular CLI 6.x, libraries can be use within `/apps` applications or bundled and deployed to npm as a stand-alone package.
+Our `apps` composed UI and services using 1..n libraries. 
 
+>  Libs are included into the apps when we bundle the apps. 
 
+The purpose of having libs is to partition your code into smaller units that are easier to maintain and promote code reuse. With Angular CLI 6.x, libraries can be use within `/apps` applications or even be bundled and deployed to NPM as a stand-alone package.
 
 
 Some libraries are used only by a particular app (e.g., lmo) and should go into the appropriate directory (e.g., `libs/lmo`). We call them  "app-specific". Even though such libraries can be used in more than one place, the goal of creating them is not code reuse, but factoring the application into well-defined modules to simplify the application's maintenance.
