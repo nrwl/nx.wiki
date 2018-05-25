@@ -22,7 +22,7 @@ Using Nx 6.x (with Angular CLI v6.x), developers use Mono-Repository features to
           + [Document Components](#document-components)
           + [Testing Angular Components:](#testing-angular-components)
           + [Types of Angular Components](#types-of-angular-view--components)
-        * [Smart-Presentational Components](#types-of-angular-view--components)
+        * [Smart-Presentational Components](#smart--presentational-components)
           + [ticket-create.component.ts](#ticket-createcomponentts)
           + [ticket-card.component.ts](#ticket-cardcomponentts)
         * [Custom Material Module](#custom-material-module)
@@ -577,7 +577,7 @@ If a library is shared, document it and include a README.md in the library root 
 
 <br/>
 
-###### Smart + Presentational Components
+##### Smart + Presentational Components
 
 Angular Best practices recommend building your application libraries with two (2) types of view components:
 
