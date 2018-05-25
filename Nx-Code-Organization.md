@@ -26,7 +26,7 @@ Using Nx 6.x (with Angular CLI v6.x), developers use Mono-Repository features to
           + [ticket-create.component.ts](#ticket-createcomponentts)
           + [ticket-card.component.ts](#ticket-cardcomponentts)
         * [Custom Material Module](#custom-material-module)
-      - [Library Type: Data-Access Library](#library-type--data-access-library)
+      - [Library Type: Data-Access Library](#library-type-data-access-library)
           + [Example Data-Access Library Module](#example-data-access-library-module)
       - [Library Type: Utility/Services Library](#library-type-utilityservices-library)
         * [Example - Utility Library Public API](#example---utility-library-index-file-aka-barrel)
@@ -384,7 +384,7 @@ Project names & all file names should be lowercase with hyphens instead of under
 
 <br/>
 
-#### Library Type: Feature Library
+### Library Type: Feature Library
 
 Feature libraries contain router configurations for a particular application section. 
 
@@ -686,13 +686,13 @@ Any library or app using these components [in their templates] simply imports th
 
 <br/>
 
-#### Library Type: Data-Access Library
+### Library Type: Data-Access Library
 
 Data-access libraries may contain NgRx state management features and REST or webSocket services that function as client-side delegate layers to server tier APIs.
 
 **Name Conventions **: data-access or data-access-*.
 
-###### Example Data-Access Library Module:
+##### Example Data-Access Library Module:
 
 ```typescript
 import { NgModule } from '@angular/core';
@@ -733,7 +733,7 @@ When using NgRx facades, developers should consider three (3) levels of APIs:
 
 <br/>
 
-#### Library Type: Utility/Services Library
+### Library Type: Utility/Services Library
 
 A utility contains common utilities/services used by many libraries.
 
