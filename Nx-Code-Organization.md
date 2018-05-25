@@ -23,8 +23,8 @@ Using Nx 6.x (with Angular CLI v6.x), developers use Mono-Repository features to
           + [Testing Angular Components:](#testing-angular-components)
           + [Types of Angular Components](#types-of-angular-view--components)
         * [Smart-Presentational Components](#ticket-cardcomponentts)
-          + [ticket-card.component.ts](#ticket-cardcomponentts)
           + [ticket-create.component.ts](#ticket-createcomponentts)
+          + [ticket-card.component.ts](#ticket-cardcomponentts)
         * [Custom Material Module](#custom-material-module)
       - [Library Type: Data-Access Library](#library-type--data-access-library)
           + [Example Data-Access Library Module](#example-data-access-library-module)
@@ -591,14 +591,42 @@ Presentational components have no or very little business logic. They mostly rel
 Presentational components only: 
 
 *  render data in a presentational format (e.g., display a user ticket), and
-*  announce user interactions using outputs 
+*  announce user interactions using outputs
+*  have Smart component parents 
 
 Presentational components are 
 
 *  my be fully generic/domain-agnostic (e.g,. data-table), why some have a domain-context (e.g, log-book-table). 
 *  are highly reusable and are the easiest to test
 
-Consider the `TicketCard` presentational component below:
+Consider the `TicketCreate` Smart component below:
+
+*  Smart components manage or delegate business logic and use DI to inject services. 
+*  Smart components have child instances of presentational components:
+
+##### ticket-create.component.ts
+
+```ts
+@Component({
+  selector: 'ticket-creator',
+  styleUrls: ['./ticket-create.component.css'],
+  template: `      
+      <div fxLayout fxLayoutAlign="center center">
+        <ticket-card  [ticket]="ticket" 
+                      [users]="users$ | async" >
+        </ticket-card>
+      </div>
+   `
+})
+export class TicketCreatorComponent {
+  users$: Observable<User[]> = this.service.users$;
+  ticket: Ticket = makeNewTicket();
+
+  constructor(public service: TicketsFacade, public users: UsersFacade) {}
+}
+```
+
+Here is its child presentational component `TicketCard`:
 
 ##### ticket-card.component.ts
 
@@ -626,30 +654,6 @@ export class TicketCardComponent {
     const status = ticket.completed ? 'Finished' : 'Pending';
     return !ticket.id ? 'Create New Ticket' : `${status} Ticket `;
   }
-}
-```
-
-Smart components manage or delegate business logic and use DI to inject services. Smart components have child instances of presentational components:
-
-##### ticket-create.component.ts
-
-```ts
-@Component({
-  selector: 'ticket-creator',
-  styleUrls: ['./ticket-create.component.css'],
-  template: `      
-      <div fxLayout fxLayoutAlign="center center">
-        <ticket-card  [ticket]="ticket" 
-                      [users]="users$ | async" >
-        </ticket-card>
-      </div>
-   `
-})
-export class TicketCreatorComponent {
-  users$: Observable<User[]> = this.service.users$;
-  ticket: Ticket = makeNewTicket();
-
-  constructor(public service: TicketsFacade, public users: UsersFacade) {}
 }
 ```
 
