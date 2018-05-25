@@ -1,6 +1,6 @@
 # Code Organization Guidelines
 
-Using Nx 6.x (with Angular CLI v6.x), developers use Mono-Repository features to split applications into multiple libraries and organized shared/reusable libraries. 
+Using Nx 6.x (with Angular CLI v6.x), developers use Mono-Repository features to split applications into multiple libraries; organized as feature and shared/reusable libraries. 
 
 In addition to the information presented here, developers may also watch the following free video course on Nx Workspace, apps and libs: [Angular Enterprise Playbook: Nx Workspace](https://angularplaybook.com/p/nx-workspaces).
 
@@ -10,7 +10,9 @@ In addition to the information presented here, developers may also watch the fol
 
 ## Understanding Conventions and Organization
 
-Below is a sample Nx *Workspace* structure... one that will be used to explore conventions and usages in this guidelines document:
+Below is a sample Nx *Workspace* structure... one that will be used to explore conventions and usages in this guidelines document. 
+
+> Note that the specific names of the apps and library groups and libraries are irrelevant. Rather the tree structure denotes relationships and encourages organizational patterns based on conventions.
 
 Nx Workspace File Structure
 
