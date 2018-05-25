@@ -847,10 +847,10 @@ These constraints are enforced statically:
 To make constraints are defined and satisfied you need to provisions tags when creating new libs:
 
 ```
-ng g lib shell --directory=reports --tags=reporting, main
-ng g lib state --directory=reports --tags=reporting, ngrx, data-access
-ng g lib data-access --directory=reports --tags=reporting, data-access
-ng g lib components --directory=common-ui --tags=shared, components
+ng g lib shell       --directory=reports   --tags=reporting, main
+ng g lib state       --directory=reports   --tags=reporting, ngrx, data-access
+ng g lib data-access --directory=reports   --tags=reporting, data-access
+ng g lib components  --directory=common-ui --tags=shared, components
 ```
 
 Note, you can also modify the tags in .angular-cli.json after the fact, like this:
