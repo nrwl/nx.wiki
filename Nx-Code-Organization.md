@@ -847,18 +847,21 @@ These constraints are enforced statically:
 To make constraints are defined and satisfied you need to provisions tags when creating new libs:
 
 ```
-ng g lib feature-main --directory=safe --tags=safe,feature
+ng g lib shell --directory=reports --tags=reporting, main
+ng g lib state --directory=reports --tags=reporting, ngrx, data-access
+ng g lib data-access --directory=reports --tags=reporting, data-access
+ng g lib components --directory=common-ui --tags=shared, components
 ```
 
 Note, you can also modify the tags in .angular-cli.json after the fact, like this:
 
 ```json
 {
-  "name": "engineering/data-access",
-  "root": "libs/engineering/data-access/src",
+  "name": "reports/data-access",
+  "root": "libs/reports/data-access/src",
   "test": "../../../../test.js",
   "appRoot": "",
-  "tags": ["engineering", "data-access"] <--- change here
+  "tags": ["reporting", "data-access"] <--- change here
 },
 {
   "name": "common-ui/components",
@@ -884,8 +887,12 @@ Once tags have associated with each library, tsLint rules can be defined to conf
           "onlyDependOnLibsWithTags": ["shared"]
        },
        { 
-          "sourceTag": "admin", 
-          "onlyDependOnLibsWithTags": ["shared", "admin" ] 
+          "sourceTag": "reporting", 
+          "onlyDependOnLibsWithTags": ["shared", "reporting" ] 
+       },
+       { 
+          "sourceTag": "ngrx", 
+          "onlyDependOnLibsWithTags": ["utils", "data-access" ] 
        },
        { 
           "sourceTag": "client", 
