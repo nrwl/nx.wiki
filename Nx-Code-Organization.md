@@ -582,27 +582,23 @@ If a library is shared, document it and include a README.md in the library root 
 Angular Best practices recommend building your application libraries with two (2) types of view components:
 
 *  Smart Components
+  + Smart components manage or delegate business logic and use DI to inject services. 
+  + Smart components have child instances of presentational components:
 *  Presentational Components (aka *dumb*) 
 
-What are **Presentational** components?:
+But what are **Presentational** components?:
 
 Presentational components have no or very little business logic. They mostly rely on inputs and outputs to communicate with the outside world. 
 
 Presentational components only: 
 
-*  render data in a presentational format (e.g., display a user ticket), and
-*  announce user interactions using outputs
 *  have Smart component parents 
-
-Presentational components are 
-
-*  my be fully generic/domain-agnostic (e.g,. data-table), why some have a domain-context (e.g, log-book-table). 
+*  announce user interactions using outputs
 *  are highly reusable and are the easiest to test
+*  only render data in a presentational format (e.g., display a user ticket), and
+*  my be fully generic/domain-agnostic (e.g,. data-table), why some have a domain-context (e.g, log-book-table). 
 
 Consider the `TicketCreate` Smart component below:
-
-*  Smart components manage or delegate business logic and use DI to inject services. 
-*  Smart components have child instances of presentational components:
 
 ##### ticket-create.component.ts
 
