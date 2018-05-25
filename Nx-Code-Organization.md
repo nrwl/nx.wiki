@@ -844,8 +844,6 @@ Create a new feature library or modify an existing feature library. All (most) f
                           App-Specific Lib    Feature-Specific Lib
 ```
 
-<br/>
-
 #### 1b) How to create a Feature Library
 
 You can create a new feature library by running:
@@ -918,8 +916,6 @@ Ask yourself:
 2.  Can it be used elsewhere? 
 
 Talk to your team leads.
-
-<br/>
 
 #### 2b) How to create a Component Library
 
