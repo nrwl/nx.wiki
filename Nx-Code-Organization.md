@@ -178,6 +178,8 @@ Nx Workspace File Structure
 
 It is important to note that the **NgModule** names above use dash-case syntax to denote [in the name itself] the folder structure downward from `libs/`. The actual **NgModule** classname, also, uses upper-camelcase notations to articulate its organizational structure. 
 
+> For new libraries generated with the Nx + CLI schematics, these naming conventions are used by default.
+
 Consider the **NgModule** in the `lmo/feature-work/` library:
 
 *  `lmo-feature-work.module.ts` is an **NgModule** in the `lmo` grouping directory for the `feature-work` library.
@@ -229,23 +231,14 @@ export class AppModule {}
 In other words, every app is a binary. It defines how to build the artifacts that will be shipped to the user. If we have two separate targets (say desktop and mobile), we might have two separate apps. In other common case is to create a separate app for the downgrade scenario.
 
 
-Libraries can be organized in parent grouping folders. Consider the grouping `flight` for two libraries `components` and `data-access`:
+Applications can be organized in parent grouping folders. In our workspace example, however, we do not use grouping folders for applications. The three (3) applications are organized in a flat format:
 
 ```console
-  libs/
-    flight/
-      components/
-        src/
-          index.ts
-          lib/
-            flight-components.module.ts
-      data-access/
-        src/
-          index.ts
-          lib/
-            flight-data-access.module.ts
+  apps/
+    stores/           <--- application
+    lmo/              <--- application
+    lmo-wall/         <--- application
 ```             
-
 
 <br/>
 
@@ -261,6 +254,23 @@ The purpose of having libs is to partition your code into smaller units that are
 
 
 Some libraries are used only by a particular app (e.g., lmo) and should go into the appropriate directory (e.g., `libs/lmo`). We call them  "app-specific". Even though such libraries can be used in more than one place, the goal of creating them is not code reuse, but factoring the application into well-defined modules to simplify the application's maintenance.
+
+Libraries can also be organized in parent grouping folders. Consider the grouping `flight` for two libraries `components` and `data-access`:
+
+```console
+  libs/
+    flight/
+      components/
+        src/
+          index.ts
+          lib/
+            flight-components.module.ts
+      data-access/
+        src/
+          index.ts
+          lib/
+            flight-data-access.module.ts
+```  
 
 Most app-specific libraries are used in only one "app", but not all of them. 
 
