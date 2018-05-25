@@ -1,6 +1,8 @@
 # Code Organization Guidelines
 
-Using Nx 6.x (with Angular CLI v6.x), developers use Mono-Repository features to split applications into multiple libraries; organized as feature and shared/reusable libraries. 
+Using Nx 6.x (with Angular CLI v6.x), developers use mono-repository features to split applications into multiple libraries. These libraries can be organized as feature and shared/reusable libraries.  
+
+This document codifies heuristics, best-practices, naming conventions, and tooling useful for organizing your Angular code in a mono-repository.
 
 ## Table of Contents
 
