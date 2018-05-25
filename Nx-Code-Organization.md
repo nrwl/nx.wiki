@@ -35,6 +35,7 @@ Using Nx 6.x (with Angular CLI v6.x), developers use Mono-Repository features to
       - [Invariants](#invariants)
       - [Imposing Constraints on the Dependency Graph](#imposing-constraints-on-the-dependency-graph)
       - [Rules with tsLInt](#tslint-rules)
+  * [Questions](#when-to-create-new-libraries-and-where-should-they-be-placed)
     * [When to Create New Libraries](#when-to-create-new-libraries-and-where-should-they-be-placed)
       - [1a) Do you need a Feature Library ?](#1a-do-you-need-a-feature-library)
       - [1b) How to create a Feature Library](#1b-how-to-create-a-feature-library)
