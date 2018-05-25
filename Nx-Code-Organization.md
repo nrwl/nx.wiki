@@ -36,7 +36,7 @@ Nx Workspace File Structure
           app.module.ts
 
   libs/
-    stores/         <-- grouping folder only 
+    stores/                          <-- grouping folder only 
       feature-dashboard/        
         src/
           index.ts
