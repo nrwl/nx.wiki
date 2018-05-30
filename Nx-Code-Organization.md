@@ -77,20 +77,23 @@ Nx Workspace File Structure
   apps/
     stores/
       src/
-        main.ts
-        app/
-          app.module.ts
+        lib/
+          main.ts
+          app/
+            app.module.ts
     lmo/
       src/
-        main.ts
-        app/
-          app.module.ts
+        lib/
+          main.ts
+          app/
+            app.module.ts
 
     lmo-wall/
       src/
-        main.ts
-        app/
-          app.module.ts
+        lib/
+          main.ts
+          app/
+            app.module.ts
 
   libs/
     stores/                          <--- grouping folder only 
