@@ -232,7 +232,9 @@ An example of an app module:
 export class AppModule {}
 ```
 
-In other words, every app is a binary. It defines how to build the artifacts that will be shipped to the user. If we have two separate targets (say desktop and mobile), we might have two separate apps. In other common case is to create a separate app for the downgrade scenario.
+In other words, every app is a binary (analogous to Windows compiled *.exe) 
+
+An app defines how to build the artifacts that will be shipped to the user. If we have two separate targets (say desktop and mobile), we might have two separate apps. In other common case is to create a separate app for the downgrade scenario.
 
 
 Applications can be organized in parent grouping folders. 
@@ -250,7 +252,7 @@ In our workspace example, however, we do not use grouping folders for applicatio
 
 ## Libs
 
-Libs are not binaries. They are similar to node modules or nuget packages... They can be published to NPM or they can be bundled with a deployed application.
+Libs are not binaries. Libs are analogous to Windows DLLs and are consumed by apps. Libs are similar to node modules or nuget packages... They can be published to NPM or they can be bundled with a deployed application.
 
 Our `apps` composed UI and services using 1..n libraries. 
 
