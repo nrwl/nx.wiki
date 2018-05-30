@@ -196,7 +196,8 @@ Consider the **NgModule** in the `lmo/feature-work/` library:
    export class LmoFeatureWorkModule {  
    }
    ```
-*  Note that only the library's public NgModule uses this convention.
+
+>  Note that only the library's root, public NgModule uses this convention.
 
 
 
