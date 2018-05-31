@@ -17,7 +17,7 @@ This document codifies heuristics, best-practices, naming conventions, and tooli
       * [1) Feature Library](#library-type-feature-library)
         - [Example Module](#example---feature-library-module)
         - [Using Custom Router Modules in Libraries](#using-custom-router-modules-in-libraries)
-      * [2) Component Library](#library-type-component-library)
+      * [2) UI Library](#library-type-ui-library)
         - [Import Paths](#import-paths)
         - [Documentation](#documentation)
           + [Documenting Libraries](#documenting-libraries)
@@ -293,7 +293,7 @@ Most app-specific libraries can be categorized in the following way:
 
 * **Feature library**: contains a router configuration for a particular application section. Most of the components in such a library are smart components that interact with the NgRx Store. This type of library also contains most of the application logic, validation etc. 
    >  Feature libraries are almost always app-specific.
-* **Component library**: contains only presentational components.
+* **UI library**: contains only presentational components.
 * **Feature-State**: contains ngrx state management files and logic specific to a feature.
 * **Data-access library**: contains an HTTPClient setup for fetching and maintaining data.
 * **Utility library**: contains utilities; may not include an ngModule if DI providers are not needed
