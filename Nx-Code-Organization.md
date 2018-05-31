@@ -42,11 +42,11 @@ This document codifies heuristics, best-practices, naming conventions, and tooli
     - [Testing Util Libs](#testing-utilities)
   - [**Developer Considerations**](#developer-considerations)
     - [1) Do you need a Feature Library?](#1-do-you-need-a-feature-library-)
-    - [2) Do you need a Component Libraries?](#2-do-you-need-a-component-libraries)
+    - [2) Do you need a UI Library?](#2-do-you-need-a-ui-library)
     - [3) Do you need a Data-Access Libraries?](#3-do-you-need-a-data-access-libraries)
   - [**Quick How-To(s)**](#quick-how-to)
     - [1) How to create a Feature Library](#1-how-to-create-a-feature-library)
-    - [2) How to create a Component Library](#2-how-to-create-a-component-library)
+    - [2) How to create a UI Library](#2-how-to-create-a-component-library)
     - [3) How to create a Data-Access Library](#3-how-to-create-a-data-access-library)
     - [4) How to Create a Utils Library](#4-creating-a-utils-library)
     - [5) Extracting a Feature lib from an app](#5-extracting-a-feature-lib-from-an-app)
@@ -348,7 +348,7 @@ See how the exported module class name matches the library path; which enables e
 
 Ideally, most of our app-specific libraries are feature libraries. In addition to app-specific libraries, the workspace contains shared libraries.
 
-* **Component library**. It contains only presentational components that can be used across many applications.
+* **UI library**. It contains only presentational components that can be used across many applications.
 * **Data-access library**.  It contains an ngrx setup responsible for fetching and maintaining data used across many applications.
 * **Utility library**. It contains common utilities used by many libraries and applications.
 
@@ -389,7 +389,7 @@ Sometimes, it is not easy to see if a library should be shared or not. See the d
 
 Project names & all file names should be lowercase with hyphens instead of underscores.
 
-* **Component library**: ui or ui-* (e.g., components-buttons)
+* **UI library**: ui or ui-* (e.g., components-buttons)
 * **Data-access library**.  data-access, or data-access-*, services-*  (e.g., aircraft/data-access)
 * **Utility library**: utilities, utilities-*, utils-*,  (e.g., utilities-testing)
 * **Feature library**:  feature-* (e.g., feature-dashboard)
@@ -500,9 +500,9 @@ For this library `libs/store/feature-dashboard`, our `dashboard-routing.module.t
 
 <br/>
 
-### Library Type: Component Library
+### Library Type: UI Library
 
-A component library contains **presentational** components.
+A UI component library contains **presentational** components.
 
 *  An app-specific component library contains the components specific to a particular application (or a few very closely connected applications). 
 *  A shared component library contains components used in multiple applications or across many business functions.
@@ -814,9 +814,9 @@ The following invariants hold:
 1. a **lib** cannot depend on an app
 2. an **app-specific** library cannot depend on a lib from another app (e.g., "safe/*" can only depend on libs from "safe/*" or shared libs)
 3. a **shared library** cannot depend on on a app-specific lib (e.g., "common-ui/*" cannot depend on  "safe/*")
-6. a **component library** cannot depend on a feature library, or a data-access library.
-7. a **utils library** cannot depend on a feature library, data-access library, or a component library.
-8. a **data-access library** cannot depend on a feature library, or a component library.
+6. a **UI library** cannot depend on a feature library, or a data-access library.
+7. a **utils library** cannot depend on a feature library, data-access library, or a UI library.
+8. a **data-access library** cannot depend on a feature library, or a UI library.
 4. a project cannot have circular dependencies
 5. a project that lazy loads another project cannot import it directly.
 
@@ -1002,13 +1002,13 @@ Create a new feature library or modify an existing feature library. All (most) f
 
 #### 2) Do you need a Component Libraries
 
-Here is another common question: "Should I Create/Update Component Library?"
+Here is another common question: "Should I Create/Update UI Library?"
 
 Again, ask yourself:
 
 * Can I extract some of the functionality into components with only inputs and outputs (i.e., presentational components)?
 
-Create a presentation component. If this component is specific to the application you are working on, add it to a component library in that appropriate directory. If no suitable component library exists, create a new component library in that directory. If this component can be used across applications, add it to a shared library. If it is shared, document it and add more tests.
+Create a presentation component. If this component is specific to the application you are working on, add it to a UI library in that appropriate directory. If no suitable UI library exists, create a new UI library in that directory. If this component can be used across applications, add it to a shared library. If it is shared, document it and add more tests.
 
 ```console
     Adding a component that depends only on inputs and outputs?
@@ -1021,7 +1021,7 @@ New Component Libs       My component doesn't display any of the entities listed
                                   /       \
                                  /no        \ yes
                                /             \
-           Is there a component library    Is there a component library
+           Is there a UI library    Is there a UI library
               that suited well for it?      that suited well for it?
                  /no       \ yes                    /no       \ yes
                 /           \                     /            \
@@ -1120,9 +1120,9 @@ npm run workspace-schematic
 
 >  See `tools/schematics/feature-lib/schema.json` for more information about the available flags.
 
-#### 2) How to create a Component Library
+#### 2) How to create a UI Library
 
-You can create a new component library by running:
+You can create a new UI library by running:
 
 ```console
 npm run workspace-schematic 
