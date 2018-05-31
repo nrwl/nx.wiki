@@ -186,7 +186,7 @@ It is important to note that the **NgModule** names above use dash-case syntax t
 
 Consider the **NgModule** in the `lmo/feature-work/` library:
 
-*  `lmo-feature-work.module.ts` is an **NgModule** in the `lmo` grouping directory for the `feature-work` library.
+*  `lmo-feature-work.module.ts` is a **NgModule** in the `lmo` grouping directory for the `feature-work` library.
 *  `lmo-feature-work.module.ts` also exports a class using the upper-camelcase notation: 
    ```ts
    @NgModule({
@@ -198,7 +198,7 @@ Consider the **NgModule** in the `lmo/feature-work/` library:
    }
    ```
 
->  Note that only the library's root, public NgModule uses this convention.
+>  Note that it is only the library's root, public NgModule that uses this convention.
 
 
 
@@ -238,9 +238,7 @@ In other words, every app is a binary (analogous to Windows compiled *.exe)
 An app defines how to build the artifacts that will be shipped to the user. If we have two separate targets (say desktop and mobile), we might have two separate apps. In other common case is to create a separate app for the downgrade scenario.
 
 
-Applications can be organized in parent grouping folders. 
-
-In our workspace example, however, we do not use grouping folders for applications. The three (3) applications are organized in a flat format:
+Applications can be organized in parent grouping folders. In our workspace example, however, we do not use grouping folders for applications. The three (3) applications are organized in a flat format:
 
 ```console
   apps/
@@ -253,9 +251,9 @@ In our workspace example, however, we do not use grouping folders for applicatio
 
 ## Libs
 
-Libs are not binaries. Libs are analogous to Windows DLLs and are consumed by apps. Libs are similar to node modules or nuget packages... They can be published to NPM or they can be bundled with a deployed application.
+Libraries are not binaries. Libraries (aka Libs) are analogous to Windows DLLs and are consumed by apps. Libs are similar to node modules or nuget packages... They can be published to NPM or they can be bundled with a deployed application.
 
-Our `apps` composed UI and services using 1..n libraries. 
+Our `apps` use composed UI and services published in 1..n libraries. 
 
 >  Libs are included into the apps when we bundle the apps. 
 
@@ -264,7 +262,7 @@ The purpose of having libs is to partition your code into smaller units that are
 
 Some libraries are used only by a particular app (e.g., lmo) and should go into the appropriate directory (e.g., `libs/lmo`). We call them  "app-specific". Even though such libraries can be used in more than one place, the goal of creating them is not code reuse, but factoring the application into well-defined modules to simplify the application's maintenance.
 
-Libraries can also be organized in parent grouping folders. Consider the grouping `flight` for two libraries `components` and `data-access`:
+Libraries can also be organized in parent grouping folders. Consider the grouping `flight` for two libraries `ui` and `data-access`:
 
 ```console
   libs/
@@ -291,7 +289,7 @@ For instance, `lmo` and `lmo-wall` are two separate apps that can use the same s
 
 Most app-specific libraries can be categorized in the following way:
 
-* **Feature library**: contains a router configuration for a particular application section. Most of the components in such a library are smart components that interact with the NgRx Store. This type of library also contains most of the application logic, validation etc. 
+* **Feature library**: contains a router configuration for a particular application section. Most of the ui components in such a library are smart components that interact with the NgRx Store. This type of library also contains most of the application logic, validation etc. 
    >  Feature libraries are almost always app-specific.
 * **UI library**: contains only presentational components.
 * **Feature-State**: contains ngrx state management files and logic specific to a feature.
@@ -330,9 +328,12 @@ In the example above, the following libraries are app-specific:
           lib/
             lmo-feature-supervision.module.ts   
       ui/
-        index.ts
+         src/
+          index.ts
+
       data-access/
-        index.ts
+         src/
+          index.ts
 
 ```
 
@@ -346,11 +347,13 @@ See how the exported module class name matches the library path; which enables e
 *  `export class LmoFeatureSupervisionModule {}`
 
 
-Ideally, most of our app-specific libraries are feature libraries. In addition to app-specific libraries, the workspace contains shared libraries.
+Ideally, most of our app-specific libraries are feature libraries. Developers should consider *feature* libraries as libraries that implement smart UI (with injected services) for **Business Use Cases** specific to that *feature*.
 
-* **UI library**. It contains only presentational components that can be used across many applications.
-* **Data-access library**.  It contains an ngrx setup responsible for fetching and maintaining data used across many applications.
-* **Utility library**. It contains common utilities used by many libraries and applications.
+In addition to feature-specific libraries, the workspace contains shared or common libraries.
+
+* **UI** library: contains only presentational components that can be used across many applications.
+* **Data-access** library: contains an ngrx setup responsible for fetching and maintaining data used across many applications.
+* **Utility** library: contains common utilities used by many libraries and applications.
 
 In the example above, the following libraries are shared:
 
@@ -373,17 +376,12 @@ In the example above, the following libraries are shared:
           index.ts
           lib/
             services.module.ts
+
       utils/
         src/
           index.ts
           lib/          
 ```
-
-Some shared libraries are used across most applications (e.g., `common/ui`), they are domain agnostic. Some are only used in a few application (e.g., `flight/data-access`)--they are domain-specific.
-
-Sometimes, it is not easy to see if a library should be shared or not. See the decision trees below for some guidance.
-
-
 
 ##### Naming conventions
 
@@ -395,6 +393,9 @@ Project names & all file names should be lowercase with hyphens instead of under
 * **Feature library**:  feature-* (e.g., feature-dashboard)
 
 
+Some shared libraries are used across most applications (e.g., `common/ui`), they are domain agnostic. Some are only used in a few application (e.g., `flight/data-access`)--they are domain-specific.
+
+Sometimes, it is not easy to see if a library should be shared or not. Developers are encouraged to review the Library Decision Trees below for some guidance.
 
 <br/>
 
@@ -402,7 +403,9 @@ Project names & all file names should be lowercase with hyphens instead of under
 
 Feature libraries contain router configurations for a particular application section. 
 
-Most of the components in such a library are smart components that interact with the NgRx Store. This type of library also contains most of the application logic, validation etc. **Feature libraries** are almost always app-specific.
+Most of the UI components in such a library are smart components that interact with the NgRx Store. This type of library also contains most of the application logic, validation etc. **Feature libraries** are almost always app-specific.
+
+>  Developers should consider *feature* libraries as libraries that implement smart UI (with injected services) for **Business Use Cases** specific to that *feature*.
 
 **Name**: feature-* (e.g., feature-dashboard).
 
