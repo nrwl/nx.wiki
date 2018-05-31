@@ -119,7 +119,7 @@ Nx Workspace File Structure
           index.ts
           lib/
             lmo-feature-supervision.module.ts
-      components/
+      ui/
         src/
           index.ts
           lib/
@@ -127,7 +127,7 @@ Nx Workspace File Structure
       data-access/
 
     picking/                           <---  grouping folder only 
-      components/
+      ui/
         src/
           index.ts
           lib/
@@ -139,7 +139,7 @@ Nx Workspace File Structure
             picking-data-access.module.ts
 
     flight/                            <---  grouping folder only 
-      components/
+      ui/
         src/
           index.ts
           lib/
@@ -150,29 +150,30 @@ Nx Workspace File Structure
           lib/
             flight-data-access.module.ts
 
-    core/                               <---  grouping folder only 
+    common/                               <---  grouping folder only 
       testing/
         src/
           index.ts
           lib/
 
-      services/
+      data-access/
         src/
           index.ts
           lib/
             services.module.ts
-      utils/
-        src/
-          index.ts
-          lib/
 
-    common-ui/                          <---  grouping folder only 
-      components/
+      ui/
         src/
           index.ts
           lib/
             shared.component.ts
             common-ui-components.module.ts
+
+      utils/
+        src/
+          index.ts
+          lib/
+
 ```
 
 <br/>
@@ -268,7 +269,7 @@ Libraries can also be organized in parent grouping folders. Consider the groupin
 ```console
   libs/
     flight/
-      components/
+      ui/
         src/
           index.ts
           lib/
@@ -328,7 +329,7 @@ In the example above, the following libraries are app-specific:
           index.ts
           lib/
             lmo-feature-supervision.module.ts   
-      components/
+      ui/
         index.ts
       data-access/
         index.ts
@@ -356,13 +357,12 @@ In the example above, the following libraries are shared:
 ```console
   libs/
 
-    common-ui/
-      components/
+    common/
+      ui/
         index.ts
         src/
           shared.component.ts
 
-    core/
       testing/
         src/
           index.ts
@@ -379,7 +379,7 @@ In the example above, the following libraries are shared:
           lib/          
 ```
 
-Some shared libraries are used across most applications (e.g., `common-ui/components`), they are domain agnostic. Some are only used in a few application (e.g., `flight/data-access`)--they are domain-specific.
+Some shared libraries are used across most applications (e.g., `common/ui`), they are domain agnostic. Some are only used in a few application (e.g., `flight/data-access`)--they are domain-specific.
 
 Sometimes, it is not easy to see if a library should be shared or not. See the decision trees below for some guidance.
 
@@ -389,9 +389,9 @@ Sometimes, it is not easy to see if a library should be shared or not. See the d
 
 Project names & all file names should be lowercase with hyphens instead of underscores.
 
-* **Component library**: components or components-* (e.g., components-buttons)
-* **Data-access library**.  data-access, or data-access-* (e.g., aircraft/data-access)
-* **Utility library**: utilities, utilities-*, services, services-* (e.g., utilities-testing)
+* **Component library**: ui or ui-* (e.g., components-buttons)
+* **Data-access library**.  data-access, or data-access-*, services-*  (e.g., aircraft/data-access)
+* **Utility library**: utilities, utilities-*, utils-*,  (e.g., utilities-testing)
 * **Feature library**:  feature-* (e.g., feature-dashboard)
 
 
@@ -457,7 +457,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
-import { DashboardComponent } from './components/dashboard/dashboard.component';
+import { DashboardComponent } from './ui/dashboard/dashboard.component';
 
 @NgModule({
   imports: [
@@ -507,9 +507,9 @@ A component library contains **presentational** components.
 *  An app-specific component library contains the components specific to a particular application (or a few very closely connected applications). 
 *  A shared component library contains components used in multiple applications or across many business functions.
 
-**Name Convention**: components or components-* (e.g., components-buttons).
+**Name Convention**: ui or ui-* (e.g., components-buttons).
 
-Example - Component Library Module:
+Example - Component (Presentational) Library Module:
 
 ```typescript
 import { NgModule } from '@angular/core';
@@ -525,7 +525,7 @@ import { ConfirmButtonComponent } from './confirm-button/confirm.component';
 export class ComponentButtonsModule {}
 ```
 
-> Path === `libs/component-buttons/src/component-buttons.module.ts`
+> Path === `libs/common/ui-buttons/src/common-ui-buttons.module.ts`
 
 ###### Import Paths
 
