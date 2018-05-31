@@ -1000,7 +1000,7 @@ Create a new feature library or modify an existing feature library. All (most) f
 
 <br/>
 
-#### 2) Do you need a Component Libraries
+#### 2) Do you need a UI ComponentLibrary
 
 Here is another common question: "Should I Create/Update UI Library?"
 
