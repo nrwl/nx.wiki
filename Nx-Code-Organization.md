@@ -27,11 +27,11 @@ This document codifies heuristics, best-practices, naming conventions, and tooli
         - [Example Module](#example-data-access-library-module)
       * [4) Utility/Services Library](#library-type-utilityservices-library)
         - [Public API](#example---utility-library-index-file-aka-barrel)
-    * [Documentation](#documentation)
+    * [Lazy Loading Libraries](#lazy-loading-libraries)
+    * [Library Documentation](#documentation)
       - [Documenting Libraries](#documenting-libraries)
       - [Document Components](#document-components)
       - [Types of Angular Components](#types-of-angular-view--components)
-    * [Lazy Loading Libraries](#lazy-loading-libraries)
     * [Library Dependencies](#dependencies)
       - [Invariants](#invariants)
       - [Imposing Constraints on the Dependency Graph](#imposing-constraints-on-the-dependency-graph)
@@ -714,6 +714,42 @@ export { HttpMockBackend } from './src/http-mock-backend';
 
 ---
 
+### Lazy Loading Libraries
+
+
+When using the Nx schematics to create libraries, developers have several **power** options. Most of these options are identical to the ones supported by the default CLI library, but the following are new or different.
+
+The **`--lazy`** flag is especially important to create lazy-loaded libraries.
+
+Sample Usages: 
+
+*  `ng generate lib mylib --directory=myteam` will create a new application in libs/myteam/mylib.
+*  `ng generate lib mylib --routing` will configure the lib's NgModule to wire up routing to be loaded eagerly.
+*  `ng generate lib mylib --routing --lazy` will configure the lib's NgModule to wire up routing to be loaded lazily.
+*  `ng generate lib mylib --routing --parent-module=apps/myapp/src/app/app.module.ts` will configure the lib's NgModule to wire up routing and will configure app.module.ts to load the library.
+*  `ng generate lib mylib --routing --lazy --parent-module=apps/myapp/src/app/app.module.ts` will configure the lib's NgModule to wire up routing and will configure app.module.ts to load the library.
+*  `ng generate lib mylib --publishable` will generate a few extra files configuring for ng-packagr. You can then *  `ng build mylib` to create an npm package you can publish to a npm registry. This is very rarely needed when developing in a monorepo. In this case the clients of the library are in the same repository, so no packaging and publishing step is required.
+*  `ng generate lib mylib --tags=shared,experimental` will annotate the created lib with the two tags, which can be used for advanced code analysis. 
+
+When creating lazy-loaded libraries, you need to add an entry to the **`tsconfig.app.json`** file of the parent module app, so TypeScript knows to build it as well:
+
+```console
+{
+  "include": [
+      "**/*.ts"
+      /* add all lazy-loaded libraries here: "../../../libs/my-lib/index.ts" */
+
+      , "../../../libs/mymodule/src/index.ts"
+  ]
+}
+```
+
+In most cases, Nx will do it by default. Sometime, you need to manually add this entry.
+
+<br/>
+
+---
+
 ### Documentation  
 
 #### Documenting Libraries
@@ -760,43 +796,7 @@ If a library is shared, document it and include a README.md in the library root 
 
 ---
 
-### Lazy Loading Libraries
-
-
-When using the Nx schematics to create libraries, developers have several **power** options. Most of these options are identical to the ones supported by the default CLI library, but the following are new or different.
-
-The **`--lazy`** flag is especially important to create lazy-loaded libraries.
-
-Sample Usages: 
-
-*  `ng generate lib mylib --directory=myteam` will create a new application in libs/myteam/mylib.
-*  `ng generate lib mylib --routing` will configure the lib's NgModule to wire up routing to be loaded eagerly.
-*  `ng generate lib mylib --routing --lazy` will configure the lib's NgModule to wire up routing to be loaded lazily.
-*  `ng generate lib mylib --routing --parent-module=apps/myapp/src/app/app.module.ts` will configure the lib's NgModule to wire up routing and will configure app.module.ts to load the library.
-*  `ng generate lib mylib --routing --lazy --parent-module=apps/myapp/src/app/app.module.ts` will configure the lib's NgModule to wire up routing and will configure app.module.ts to load the library.
-*  `ng generate lib mylib --publishable` will generate a few extra files configuring for ng-packagr. You can then *  `ng build mylib` to create an npm package you can publish to a npm registry. This is very rarely needed when developing in a monorepo. In this case the clients of the library are in the same repository, so no packaging and publishing step is required.
-*  `ng generate lib mylib --tags=shared,experimental` will annotate the created lib with the two tags, which can be used for advanced code analysis. 
-
-When creating lazy-loaded libraries, you need to add an entry to the **`tsconfig.app.json`** file of the parent module app, so TypeScript knows to build it as well:
-
-```console
-{
-  "include": [
-      "**/*.ts"
-      /* add all lazy-loaded libraries here: "../../../libs/my-lib/index.ts" */
-
-      , "../../../libs/mymodule/src/index.ts"
-  ]
-}
-```
-
-In most cases, Nx will do it by default. Sometime, you need to manually add this entry.
-
-<br/>
-
----
-
-### Dependencies
+### Library Dependencies
 
 These are the types of Angular projects in the workspace:
 
