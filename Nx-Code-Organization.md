@@ -850,7 +850,7 @@ The following invariants hold regarding libraries and relationships:
 
 #### Imposing Constraints on the Dependency Graph
 
-To help with manage complexity, Nx uses code analyses to make sure projects can only depend on each other’s well-defined public API. It also allows you to declaratively impose constraints on how projects can depend on each other.
+To help with manage complexity, Nx uses code analysis to make sure projects can only depend on each other’s well-defined public API. It also allows you to declaratively impose constraints on how projects can depend on each other.
 
 These constraints are enforced statically:
 
