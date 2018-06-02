@@ -32,7 +32,7 @@ This document codifies heuristics, best-practices, naming conventions, and tooli
       - [Documenting Libraries](#documenting-libraries)
       - [Document Components](#document-components)
       - [Types of Angular Components](#types-of-angular-view--components)
-    * [Library Dependencies](#dependencies)
+    * [Library Dependencies](#library-dependencies)
       - [Invariants](#invariants)
       - [Imposing Constraints on the Dependency Graph](#imposing-constraints-on-the-dependency-graph)
       - [Rules with tsLInt](#tslint-rules)
