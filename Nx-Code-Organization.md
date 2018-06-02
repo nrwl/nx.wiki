@@ -16,7 +16,7 @@ This document codifies heuristics, best-practices, naming conventions, and tooli
     * [Types of Libraries](#library-type-feature-library)
       * [1) Feature Library](#library-type-feature-library)
         - [Example Module](#example---feature-library-module)
-        - [Using Custom Router Modules in Libraries](#using-custom-router-modules-in-libraries)
+        - [Using Custom Routing Modules in Libraries](#using-custom-routing-modules-in-libraries)
       * [2) UI Library](#library-type-ui-library)
         - [Import Paths](#import-paths)
         - [Documentation](#documentation)
@@ -448,9 +448,9 @@ export class StoresDashboardModule {}
 
 > Note that only the library's exported, public NgModule classname conforms to our naming conventions.
 
-###### Using Custom Router Modules in Libraries
+###### Using Custom Routing Modules in Libraries
 
-While the previous sample embeds the actual Router configuration within the exported library module, this is not ideal. A best-practice is to use a separate, custom route module to encapsulate the routing configuration details.
+While the previous sample embeds the actual Router configuration within the exported library module, this is not ideal. A best-practice is to use a separate, custom routing module to encapsulate the routing configuration details.
 
 Let's create `dashboard-routing.module.ts`:
 
