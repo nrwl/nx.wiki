@@ -33,7 +33,7 @@ This document codifies heuristics, best-practices, naming conventions, and tooli
       - [Document Components](#document-components)
       - [Types of Angular Components](#types-of-angular-view--components)
     * [Library Dependencies](#library-dependencies)
-      - [Invariants](#invariants)
+      - [Invariants](#library-relationship-invariants)
       - [Imposing Constraints on the Dependency Graph](#imposing-constraints-on-the-dependency-graph)
       - [Rules with tsLInt](#tslint-rules)
   - [**Testing**](#testing)
@@ -815,9 +815,9 @@ The workspace may also include other parts/projects:
 * tooling
 * etc.
 
-#### Invariants
+#### Library Relationship Invariants
 
-The following invariants hold:
+The following invariants hold regarding libraries and relationships:
 
 1. a **lib** cannot depend on an app
 2. an **app-specific** library cannot depend on a lib from another app (e.g., "safe/*" can only depend on libs from "safe/*" or shared libs)
