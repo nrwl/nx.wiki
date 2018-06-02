@@ -304,29 +304,29 @@ In the example above, the following libraries are app-specific:
   libs/
 
     stores/
-      feature-dashboard/
+      dashboard/
         src/
           index.ts
           lib/
-            stores-feature-dashboard.module.ts  
+            stores-dashboard.module.ts  
               
-      feature-picking/
+      picking/
         src/
           index.ts
           lib/
             stores-dashboard.module.ts          
 
     lmo/
-      feature-work/
+      work/
         src/
           index.ts
           lib/
-            lmo-feature-work.module.ts          
-      feature-supervision/
+            lmo-work.module.ts          
+      supervision/
         src/
           index.ts
           lib/
-            lmo-feature-supervision.module.ts   
+            lmo-supervision.module.ts   
       ui/
          src/
           index.ts
@@ -341,10 +341,10 @@ In the example above, the following libraries are app-specific:
 
 See how the exported module class name matches the library path; which enables easy navigation:
 
-*  `export class StoresFeatureDashboardModule {}`
-*  `export class StoresFeaturePickingModule {}`
-*  `export class LmoFeatureWorkModule {}`
-*  `export class LmoFeatureSupervisionModule {}`
+*  `export class StoresDashboardModule {}`
+*  `export class StoresPickingModule {}`
+*  `export class LmoWorkModule {}`
+*  `export class LmoSupervisionModule {}`
 
 
 Ideally, most of our app-specific libraries are feature libraries. Developers should consider *feature* libraries as libraries that implement smart UI (with injected services) for **Business Use Cases** specific to that *feature*.
@@ -390,7 +390,7 @@ Project names & all file names should be lowercase with hyphens instead of under
 * **UI library**: ui or ui-* (e.g., components-buttons)
 * **Data-access library**.  data-access, or data-access-*, services-*  (e.g., aircraft/data-access)
 * **Utility library**: utilities, utilities-*, utils-*,  (e.g., utilities-testing)
-* **Feature library**:  feature-* (e.g., feature-dashboard)
+* **Feature library**:  feature-* or * (e.g., feature-dashboard or dashboard)
 
 
 Some shared libraries are used across most applications (e.g., `common/ui`), they are domain agnostic. Some are only used in a few application (e.g., `flight/data-access`)--they are domain-specific.
@@ -403,20 +403,20 @@ Sometimes, it is not easy to see if a library should be shared or not. Developer
 
 Feature libraries contain router configurations for a particular application section. 
 
-Most of the UI components in such a library are smart components that interact with the NgRx Store. This type of library also contains most of the application logic, validation etc. **Feature libraries** are almost always app-specific.
+Most of the UI components in such a library are smart components that interact with the NgRx Store. This type of library also contains most of the application logic, validation etc. **Feature libraries** are almost always app-specific and are often lazy-loaded.
 
 >  Developers should consider *feature* libraries as libraries that implement smart UI (with injected services) for **Business Use Cases** specific to that *feature*.
 
-**Name**: feature-* (e.g., feature-dashboard).
+**Name**: feature-* or * (e.g., feature-dashboard or *dashboard*).
 
 ```console
   libs/
     stores/
-      feature-dashboard/        
+      dashboard/        
         src/
           index.ts
           lib/
-            stores-feature-dashboard.module.ts
+            stores-dashboard.module.ts
 ```
 
 ###### Example - Feature Library Module:
@@ -443,7 +443,7 @@ import { DashboardComponent } from './components/dashboard/dashboard.component';
   declarations: [DashboardComponent]
 
 })
-export class StoresFeatureDashboardModule {}
+export class StoresDashboardModule {}
 ```
 
 > Note that only the library's exported, public NgModule classname conforms to our naming conventions.
@@ -477,7 +477,7 @@ import { DashboardComponent } from './ui/dashboard/dashboard.component';
 export class DashboardRoutingModule {}
 ```
 
-And now our `/libs/store/feature-dashboard` library's public NgModule **`StoresFeatureDashboardModule`** is leaner and more concise:
+And now our `/libs/store/dashboard` library's public NgModule **`StoresDashboardModule`** is leaner and more concise:
 
 ```typescript
 import { NgModule } from '@angular/core';
@@ -493,10 +493,10 @@ import { DashboardRoutingModule } from './dashboard-routing.module';
     DashboardRoutingModule
   ]
 })
-export class StoresFeatureDashboardModule {}
+export class StoresDashboardModule {}
 ```
 
-For this library `libs/store/feature-dashboard`, our `dashboard-routing.module.ts` is not part of the public API since it will not be listed in the `index.ts` barrel. This means our `dashboard-routing.module.ts` is effectively private within our library.
+For this library `libs/store/dashboard`, our `dashboard-routing.module.ts` is not part of the public API since it will not be listed in the `index.ts` barrel. This means our `dashboard-routing.module.ts` is effectively private within our library.
 
 
 ----
