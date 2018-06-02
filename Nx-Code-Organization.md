@@ -19,10 +19,6 @@ This document codifies heuristics, best-practices, naming conventions, and tooli
         - [Using Custom Routing Modules in Libraries](#using-custom-routing-modules-in-libraries)
       * [2) UI Library](#library-type-ui-library)
         - [Import Paths](#import-paths)
-        - [Documentation](#documentation)
-          + [Documenting Libraries](#documenting-libraries)
-          + [Document Components](#document-components)
-          + [Types of Angular Components](#types-of-angular-view--components)
         - [Smart-Presentational Components](#smart--presentational-components)
           + [ticket-create.component.ts](#ticket-createcomponentts)
           + [ticket-card.component.ts](#ticket-cardcomponentts)
@@ -31,6 +27,10 @@ This document codifies heuristics, best-practices, naming conventions, and tooli
         - [Example Module](#example-data-access-library-module)
       * [4) Utility/Services Library](#library-type-utilityservices-library)
         - [Public API](#example---utility-library-index-file-aka-barrel)
+    * [Documentation](#documentation)
+      - [Documenting Libraries](#documenting-libraries)
+      - [Document Components](#document-components)
+      - [Types of Angular Components](#types-of-angular-view--components)
     * [Lazy Loading Libraries](#lazy-loading-libraries)
     * [Library Dependencies](#dependencies)
       - [Invariants](#invariants)
@@ -538,49 +538,6 @@ Components and services **imported from outside** the current library must use *
 
 TsLint rules have been configure to display errors for such violations.
 
-##### Documentation  
-
-###### Documenting Libraries
-
-Libraries have CodeOwners, Dependencies, and Dependency constraints. 
-
-1) CodeOwners should be listed in a location useful to the Git SCM tools.
-2) The visualization of Library Dependency graphs can be easily, dynamically generated using:
-
-```console
-npm dep-graph
-```
-
-![DepGraph](https://nrwl.io/content/nx/images/dep-graph.png)
-
-3) Library dependency constraints are configured in `angular.json`; @see details [Imposing Constraints on the Dependency Graph](#imposing-constraints-on-the-dependency-graph).
-
-> A visualization of the constraints is not yet available.
-
-<br/>
-
-###### Document Components
-
-This is an example of a well-documented component: [Autocomplete](https://github.com/angular/material2/blob/master/src/lib/autocomplete/autocomplete.ts). You don't have to write this much documentation for every single component, but a description and a few examples of how to use it are required.
-
-Why should this be required?  With documented public methods and properties, documentation generation is possible using tools such as [compodoc](https://github.com/compodoc/compodoc).
-
-[![compodoc](https://user-images.githubusercontent.com/210413/40515311-e8a1a272-5f71-11e8-951b-0bf4b9a8aa9b.png)](https://github.com/compodoc/compodoc)
-
-If a library is shared, document it and include a README.md in the library root folder.
-
-```console
-  libs/
-    stores/
-      feature-dashboard/        
-        README.md
-        src/
-          index.ts
-          lib/
-            stores-feature-dashboard.module.ts
-```
-
-<br/>
 
 ##### Smart + Presentational Components
 
@@ -660,7 +617,9 @@ export class TicketCardComponent {
 
 ##### Custom Material Module
 
-When using Angular Material components within custom views, a best-practice encourages developers to create a custom material module that manages the imports of the specific Angular Material component modules.
+When using Angular Material components within custom views, a best-practice encourages developers to create a custom Material module that manages the imports of the specific Angular Material component modules. 
+
+> This is a special form of a library module; often managed under the path `/libs/common/ui/custom-material/`.
 
 The example NgModule `custom-material.module.ts` below has been configured to load only the Material Button, Card, Icon, and ProgressBar components. 
 
@@ -749,6 +708,52 @@ A utility contains common utilities/services used by many libraries.
 ```typescript
 export { navigateToPage } from './src/navigate-to-page';
 export { HttpMockBackend } from './src/http-mock-backend';
+```
+
+<br/>
+
+---
+
+### Documentation  
+
+#### Documenting Libraries
+
+Libraries have CodeOwners, Dependencies, and Dependency constraints. 
+
+1) CodeOwners should be listed in a location useful to the Git SCM tools.
+2) The visualization of Library Dependency graphs can be easily, dynamically generated using:
+
+```console
+npm dep-graph
+```
+
+![DepGraph](https://nrwl.io/content/nx/images/dep-graph.png)
+
+3) Library dependency constraints are configured in `angular.json`; @see details [Imposing Constraints on the Dependency Graph](#imposing-constraints-on-the-dependency-graph).
+
+> A visualization of the constraints is not yet available.
+
+<br/>
+
+#### Document Components
+
+This is an example of a well-documented component: [Autocomplete](https://github.com/angular/material2/blob/master/src/lib/autocomplete/autocomplete.ts). You don't have to write this much documentation for every single component, but a description and a few examples of how to use it are required.
+
+Why should this be required?  With documented public methods and properties, documentation generation is possible using tools such as [compodoc](https://github.com/compodoc/compodoc).
+
+[![compodoc](https://user-images.githubusercontent.com/210413/40515311-e8a1a272-5f71-11e8-951b-0bf4b9a8aa9b.png)](https://github.com/compodoc/compodoc)
+
+If a library is shared, document it and include a README.md in the library root folder.
+
+```console
+  libs/
+    stores/
+      feature-dashboard/        
+        README.md
+        src/
+          index.ts
+          lib/
+            stores-feature-dashboard.module.ts
 ```
 
 <br/>
