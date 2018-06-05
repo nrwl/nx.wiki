@@ -1190,9 +1190,11 @@ If you aren't dealing with one of the items above and you aren't sure if your co
 
 ### Custom Schematics
 
-The above guidelines work well for small to large organizations. 
+The above guidelines work well for small to large organizations. Developers are required, unfortunately, to remember conventions for Features and Common, multi-steps to prepare libraries, etc. 
 
-Developers are required, unfortunately, to remember conventions for Features and Common. Nx Schematics can help with that. For example, let's create a custom schematic that allows developers to create a data-access library with ngrx pre-configured. 
+> Nx Workspace Schematics can help with that. 
+
+For example, let's create a custom schematic that allows developers to create a data-access library with ngrx pre-configured. 
 
 ```console
 
@@ -1202,7 +1204,7 @@ ng g workspace-schematic lib-data-access
 # ...Edit the `tools/schematics/lib-data-access/index.ts` to provide ngrx logic
 
 # Use the custom schematic to build the special data-access library for reports/dashboard
-npm run -- lib-data-access dashboard --directory=reports
+npm run workspace-schematic -- lib-data-access dashboard --directory=reports
 ```
 
 Developers should see the Nrwl Blog [Workspace Specific Schematics](https://nrwl.io/nx/workspace-specific-schematics) for more details.
