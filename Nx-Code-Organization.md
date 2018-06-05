@@ -1201,9 +1201,11 @@ For example, let's create a custom schematic that allows developers to create a 
 # Create a custom schematic shell for the command lib-data-access
 ng g workspace-schematic lib-data-access
 
-# ...Edit the `tools/schematics/lib-data-access/index.ts` to provide ngrx logic
+# Edit the `tools/schematics/lib-data-access/index.ts` to provide ngrx logic
+# > this is a manual, small coding effort...
 
-# Use the custom schematic to build the special data-access library for reports/dashboard
+# Use the custom schematic to build the special data-access library 
+# for reports/dashboard
 npm run workspace-schematic -- lib-data-access dashboard --directory=reports
 ```
 
