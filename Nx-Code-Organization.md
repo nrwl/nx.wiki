@@ -1111,83 +1111,45 @@ You can create a new feature library by running:
 
 ```console
 # create a feature library /libs/reporting/dashboard
-npm run workspace-schematic 
-    -- feature-lib dashboard 
-    --directory=reporting 
-    --shared=false
+ng g lib dashboard --lazy
 ```
 
 The library will be created and configured properly (all the tags will be set correctly). By default the directory indicates the app name, but we can pass it separately, like this:
 
 ```console
-npm run workspace-schematic 
-    -- feature-lib logs 
-    --directory=logbook 
-    --app=logs 
-    --shared=false
+ng g lib dashboard --directory=reporting --lazy --tags=reports,dashboard
 ```
-
->  See `tools/schematics/feature-lib/schema.json` for more information about the available flags.
 
 #### 2) How to create a UI Library
 
-You can create a new UI library by running:
+You can create a new feature UI library by running:
 
 ```console
-npm run workspace-schematic 
-    -- components-lib permissions 
-    --directory=safe 
-    --shared=false
-
-npm run workspace-schematic 
-    -- components-lib ui 
-    --directory=common 
-    --shared=true
+ng g lib ui --directory=reporting --tags=reports,ui
 ```
 
-The library will be created and configured properly (all the tags will be set correctly).
+Or you can create a new common ui library by running:
 
->  See `tools/schematics/components-lib/schema.json` for more information about the available flags.
+```console
+ng g lib ui --directory=common --tags=common,ui
+```
 
 #### 3) How to create a Data-Access Library
 
-You can create a new data-access library by running:
+You can create a new feature data-access library by running:
 
 ```console
-npm run workspace-schematic 
-    -- data-access-lib data-access-logbook 
-    --directory=logs 
-    --shared=false
+ng g lib data-access --directory=reporting --tags=reports,data-access
 ```
 
-The library will be created and configured properly (all the tags will be set correctly).
-
-By default the state name will be derived from the library and the directory names. You can pass it explicitly, like this:
-
-```console
-npm run workspace-schematic 
-    -- data-access-lib data-access-logbook 
-    --directory=safe 
-    --stateName=items 
-    --shared=false
-```
-
->  See `tools/schematics/data-access-lib/schema.json` for more information about the available flags.
 
 #### 4) Creating a Utils Library
 
-To create/update, You can create a new utils library by running:
+To create/update, You can create a new common utils library by running:
 
 ```console
-npm run workspace-schematic 
-    -- utils-lib utils-testing 
-    --directory=safe 
-    --shared=false
+ng g lib utils --directory=common --tags=common,utils
 ```
-
-The library will be created and configured properly (all the tags will be set correctly).
-
->  See `tools/schematics/utils-lib/schema.json` for more information about the available flags.
 
 <br/>
 
