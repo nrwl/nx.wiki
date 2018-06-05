@@ -97,28 +97,28 @@ Nx Workspace File Structure
 
   libs/
     stores/                          <--- grouping folder only 
-      feature-dashboard/        
+      dashboard/        
         src/
           index.ts
           lib/
-            stores-feature-dashboard.module.ts
-      feature-picking/
+            stores-dashboard.module.ts
+      picking/
         src/
           index.ts
           lib/
-            stores-feature-picking.module.ts
+            stores-picking.module.ts
 
     lmo/                              <---  grouping folder only 
-      feature-work/
+      work/
         src/
           index.ts
           lib/
-            lmo-feature-work.module.ts
-      feature-supervision/
+            lmo-work.module.ts
+      supervision/
         src/
           index.ts
           lib/
-            lmo-feature-supervision.module.ts
+            lmo-supervision.module.ts
       ui/
         src/
           index.ts
@@ -184,10 +184,10 @@ It is important to note that the **NgModule** names above use dash-case syntax t
 
 > For new libraries generated with the Nx + CLI schematics, these naming conventions are used by default.
 
-Consider the **NgModule** in the `lmo/feature-work/` library:
+Consider the **NgModule** in the `lmo/work/` library:
 
-*  `lmo-feature-work.module.ts` is a **NgModule** in the `lmo` grouping directory for the `feature-work` library.
-*  `lmo-feature-work.module.ts` also exports a class using the upper-camelcase notation: 
+*  `lmo-work.module.ts` is a **NgModule** in the `lmo` grouping directory for the `work` library.
+*  `lmo-work.module.ts` also exports a class using the upper-camelcase notation: 
    ```ts
    @NgModule({
      imports: [CommonModule, HttpClientModule],
@@ -387,10 +387,10 @@ In the example above, the following libraries are shared:
 
 Project names & all file names should be lowercase with hyphens instead of underscores.
 
-* **UI library**: ui or ui-* (e.g., components-buttons)
+* **UI library**: ui or ui-* (e.g., ui-buttons)
 * **Data-access library**.  data-access, or data-access-*, services-*  (e.g., aircraft/data-access)
 * **Utility library**: utilities, utilities-*, utils-*,  (e.g., utilities-testing)
-* **Feature library**:  feature-* or * (e.g., feature-dashboard or dashboard)
+* **Feature library**:  any feature name EXCEPT ui, data-access, common, utils
 
 
 Some shared libraries are used across most applications (e.g., `common/ui`), they are domain agnostic. Some are only used in a few application (e.g., `flight/data-access`)--they are domain-specific.
@@ -407,7 +407,7 @@ Most of the UI components in such a library are smart components that interact w
 
 >  Developers should consider *feature* libraries as libraries that implement smart UI (with injected services) for **Business Use Cases** specific to that *feature*.
 
-**Name**: feature-* or * (e.g., feature-dashboard or *dashboard*).
+**Name**: * (e.g., *dashboard*).
 
 ```console
   libs/
@@ -534,7 +534,7 @@ export class ComponentButtonsModule {}
 
 Components and classes **contained within** a library should be imported with relative paths. 
 
-Components and services **imported from outside** the current library must use **npmScoped** imports (eg. `@tuskdesk-suite/feature-supervision/`) instead of relative paths. 
+Components and services **imported from outside** the current library must use **npmScoped** imports (eg. `@tuskdesk-suite/supervision/`) instead of relative paths. 
 
 TsLint rules have been configure to display errors for such violations.
 
@@ -784,12 +784,12 @@ If a library is shared, document it and include a README.md in the library root 
 ```console
   libs/
     stores/
-      feature-dashboard/        
+      dashboard/        
         README.md
         src/
           index.ts
           lib/
-            stores-feature-dashboard.module.ts
+            stores-dashboard.module.ts
 ```
 
 <br/>
@@ -801,7 +801,7 @@ If a library is shared, document it and include a README.md in the library root 
 These are the types of Angular projects in the workspace:
 
 * app
-* app-specific feature lib (e.g., safe/feature-history-search)
+* app-specific feature lib (e.g., safe/history-search)
 * app-specific component lib
 * app-specific data-access lib
 * app-specific utils lib
@@ -1110,9 +1110,10 @@ Writing generic data-access libraries is challenging. See `aircraft/data-access`
 You can create a new feature library by running:
 
 ```console
+# create a feature library /libs/reporting/dashboard
 npm run workspace-schematic 
-    -- feature-lib feature-main 
-    --directory=safe 
+    -- feature-lib dashboard 
+    --directory=reporting 
     --shared=false
 ```
 
@@ -1120,9 +1121,9 @@ The library will be created and configured properly (all the tags will be set co
 
 ```console
 npm run workspace-schematic 
-    -- feature-lib feature-main 
+    -- feature-lib logs 
     --directory=logbook 
-    --app=safe 
+    --app=logs 
     --shared=false
 ```
 
@@ -1134,13 +1135,13 @@ You can create a new UI library by running:
 
 ```console
 npm run workspace-schematic 
-    -- components-lib components 
+    -- components-lib permissions 
     --directory=safe 
     --shared=false
 
 npm run workspace-schematic 
-    -- components-lib components-shared 
-    --directory=common-ui 
+    -- components-lib ui 
+    --directory=common 
     --shared=true
 ```
 
@@ -1155,7 +1156,7 @@ You can create a new data-access library by running:
 ```console
 npm run workspace-schematic 
     -- data-access-lib data-access-logbook 
-    --directory=safe 
+    --directory=logs 
     --shared=false
 ```
 
