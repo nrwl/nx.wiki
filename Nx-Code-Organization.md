@@ -51,7 +51,7 @@ This document codifies heuristics, best-practices, naming conventions, and tooli
     - [4) How to Create a Utils Library](#4-creating-a-utils-library)
     - [5) Extracting a Feature lib from an app](#5-extracting-a-feature-lib-from-an-app)
     - [6) Should I build a app-specific or a shared library?](6-should-i-build-a-app-specific-or-a-shared-library)
-        
+  - [Workspace Custom Schematics](#custom-schematics)
 <br/>
 
 ----
