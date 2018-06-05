@@ -1181,3 +1181,29 @@ You should seriously consider creating a shared library if you are dealing with 
 >  Note: shared libraries require more tests and better documentation. 
 
 If you aren't dealing with one of the items above and you aren't sure if your code is going to be reused, build an app-specific lib.
+
+<br/>
+
+----
+
+<br/>
+
+### Custom Schematics
+
+The above guidelines work well for small to large organizations. 
+
+Developers are required, unfortunately, to remember conventions for Features and Common. Nx Schematics can help with that. For example, let's create a custom schematic that allows developers to create a data-access library with ngrx pre-configured. 
+
+```console
+
+# Create a custom schematic shell for the command lib-data-access
+ng g workspace-schematic lib-data-access
+
+# ...Edit the `tools/schematics/lib-data-access/index.ts` to provide ngrx logic
+
+# Use the custom schematic to build the special data-access library for reports/dashboard
+npm run -- lib-data-access dashboard --directory=reports
+```
+
+Developers should see the Nrwl Blog [Workspace Specific Schematics](https://nrwl.io/nx/workspace-specific-schematics) for more details.
+
