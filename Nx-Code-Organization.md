@@ -82,14 +82,14 @@ Nx Workspace File Structure
           main.ts
           app/
             app.module.ts
-    lmo/
+    customers/
       src/
         lib/
           main.ts
           app/
             app.module.ts
 
-    lmo-wall/
+    customer-admin/
       src/
         lib/
           main.ts
@@ -103,23 +103,23 @@ Nx Workspace File Structure
           index.ts
           lib/
             stores-dashboard.module.ts
-      picking/
+      customers-admin/
         src/
           index.ts
           lib/
-            stores-picking.module.ts
+            stores-customers-admin.module.ts
 
-    lmo/                              <---  grouping folder only 
+    customers/                              <---  grouping folder only 
       work/
         src/
           index.ts
           lib/
-            lmo-work.module.ts
+            customers-work.module.ts
       supervision/
         src/
           index.ts
           lib/
-            lmo-supervision.module.ts
+            customers-supervision.module.ts
       ui/
         src/
           index.ts
@@ -127,29 +127,29 @@ Nx Workspace File Structure
 
       data-access/
 
-    picking/                           <---  grouping folder only 
+    customers-admin/                           <---  grouping folder only 
       ui/
         src/
           index.ts
           lib/
-            picking-components.module.ts
+            customers-admin-components.module.ts
       data-access/
         src/
           index.ts
           lib/
-            picking-data-access.module.ts
+            customers-admin-data-access.module.ts
 
-    flight/                            <---  grouping folder only 
+    purchases/                            <---  grouping folder only 
       ui/
         src/
           index.ts
           lib/
-            flight-components.module.ts
+            purchases-components.module.ts
       data-access/
         src/
           index.ts
           lib/
-            flight-data-access.module.ts
+            purchases-data-access.module.ts
 
     common/                          <---  grouping folder only 
         core/                        <-- loaded at app bootstrap (consider root providers), global, 
@@ -198,17 +198,17 @@ It is important to note that the **NgModule** names above use dash-case syntax t
 
 > For new libraries generated with the Nx + CLI schematics, these naming conventions are used by default.
 
-Consider the **NgModule** in the `lmo/work/` library:
+Consider the **NgModule** in the `customers/work/` library:
 
-*  `lmo-work.module.ts` is a **NgModule** in the `lmo` grouping directory for the `work` library.
-*  `lmo-work.module.ts` also exports a class using the upper-camelcase notation: 
+*  `customers-work.module.ts` is a **NgModule** in the `customers` grouping directory for the `work` library.
+*  `customers-work.module.ts` also exports a class using the upper-camelcase notation: 
    ```ts
    @NgModule({
      imports: [CommonModule, HttpClientModule],
      declarations: [],
      providers: []
    })
-   export class LmoFeatureWorkModule {  
+   export class CustomerseWorkModule {  
    }
    ```
 
@@ -257,9 +257,9 @@ Applications can be organized in parent grouping folders. In our workspace examp
 
 ```console
   apps/
-    stores/           <--- application
-    lmo/              <--- application
-    lmo-wall/         <--- application
+    stores/            <--- application
+    customers/         <--- application
+    customers-admin/   <--- application
 ```             
 
 <br/>
@@ -275,28 +275,28 @@ Our `apps` use composed UI and services published in 1..n libraries.
 The purpose of having libs is to partition your code into smaller units that are easier to maintain and promote code reuse. With Angular CLI 6.x, libraries can be used within `/apps` applications or even be bundled and deployed to NPM as a stand-alone package.
 
 
-Some libraries are used only by a particular app (e.g., lmo) and should go into the appropriate directory (e.g., `libs/lmo`). We call them  "app-specific". Even though such libraries can be used in more than one place, the goal of creating them is not code reuse, but factoring the application into well-defined modules to simplify the application's maintenance.
+Some libraries are used only by a particular app (e.g., customers) and should go into the appropriate directory (e.g., `libs/customers`). We call them  "app-specific". Even though such libraries can be used in more than one place, the goal of creating them is not code reuse, but factoring the application into well-defined modules to simplify the application's maintenance.
 
-Libraries can also be organized in parent grouping folders. Consider the grouping `flight` for two libraries `ui` and `data-access`:
+Libraries can also be organized in parent grouping folders. Consider the grouping `purchases` for two libraries `ui` and `data-access`:
 
 ```console
   libs/
-    flight/
+    purchases/
       ui/
         src/
           index.ts
           lib/
-            flight-components.module.ts
+            purchases-components.module.ts
       data-access/
         src/
           index.ts
           lib/
-            flight-data-access.module.ts
+            purchases-data-access.module.ts
 ```  
 
 Most app-specific libraries are used in only one "app", but not all of them. 
 
-For instance, `lmo` and `lmo-wall` are two separate apps that can use the same set of modules. The `safe` and `safe-downgraded` apps also use the same set of libs.
+For instance, `customers` and `customers-wall` are two separate apps that can use the same set of modules. The `safe` and `safe-downgraded` apps also use the same set of libs.
 
 > Think of app-specific lib as being used in one "app" or in a "few very-closely related apps" (e.g., safe and safe-downgraded).
 
@@ -305,11 +305,12 @@ For instance, `lmo` and `lmo-wall` are two separate apps that can use the same s
 Most app-specific libraries can be categorized in the following way:
 
 * **Feature library**: contains a router configuration for a particular application section. Most of the ui components in such a library are smart components that interact with the NgRx Store. This type of library also contains most of the application logic, validation etc. 
-   >  Feature libraries are almost always app-specific.
+   >  Feature libraries are acustomersst always app-specific.
 * **UI library**: contains only presentational components.
 * **Feature-State**: contains ngrx state management files and logic specific to a feature.
 * **Data-access library**: contains an HTTPClient setup for fetching and maintaining data.
 * **Utility library**: contains utilities; may not include an ngModule if DI providers are not needed
+* **Core library**: contains global services imported/registered only at the app level.
 
 <br/>
 
@@ -325,23 +326,23 @@ In the example above, the following libraries are app-specific:
           lib/
             stores-dashboard.module.ts  
               
-      picking/
+      customers-admin/
         src/
           index.ts
           lib/
             stores-dashboard.module.ts          
 
-    lmo/
+    customers/
       work/
         src/
           index.ts
           lib/
-            lmo-work.module.ts          
+            customers-work.module.ts          
       supervision/
         src/
           index.ts
           lib/
-            lmo-supervision.module.ts   
+            customers-supervision.module.ts   
       ui/
          src/
           index.ts
@@ -357,9 +358,9 @@ In the example above, the following libraries are app-specific:
 See how the exported module class name matches the library path; which enables easy navigation:
 
 *  `export class StoresDashboardModule {}`
-*  `export class StoresPickingModule {}`
-*  `export class LmoWorkModule {}`
-*  `export class LmoSupervisionModule {}`
+*  `export class StoresCustomersAdminModule {}`
+*  `export class CustomersWorkModule {}`
+*  `export class CustomersSupervisionModule {}`
 
 
 Ideally, most of our app-specific libraries are feature libraries. Developers should consider *feature* libraries as libraries that implement smart UI (with injected services) for **Business Use Cases** specific to that *feature*.
@@ -407,7 +408,7 @@ Project names & all file names should be lowercase with hyphens instead of under
 * **Utility library**: utilities, utilities-*, utils-*,  (e.g., utilities-testing)
 * **Feature library**:  any feature name EXCEPT ui, data-access, common, utils, or core
 
-Some shared libraries are used across most applications (e.g., `common/ui`), they are domain agnostic. Some are only used in a few application (e.g., `flight/data-access`)--they are domain-specific.
+Some shared libraries are used across most applications (e.g., `common/ui`), they are domain agnostic. Some are only used in a few application (e.g., `purchases/data-access`)--they are domain-specific.
 
 Sometimes, it is not easy to see if a library should be shared or not. Developers are encouraged to review the Library Decision Trees below for some guidance.
 
@@ -417,7 +418,7 @@ Sometimes, it is not easy to see if a library should be shared or not. Developer
 
 Feature libraries contain router configurations for a particular application section. 
 
-Most of the UI components in such a library are smart components that interact with the NgRx Store. This type of library also contains most of the application logic, validation etc. **Feature libraries** are almost always app-specific and are often lazy-loaded.
+Most of the UI components in such a library are smart components that interact with the NgRx Store. This type of library also contains most of the application logic, validation etc. **Feature libraries** are acustomersst always app-specific and are often lazy-loaded.
 
 >  Developers should consider *feature* libraries as libraries that implement smart UI (with injected services) for **Business Use Cases** specific to that *feature*.
 
@@ -657,10 +658,10 @@ import { BidiModule } from '@angular/cdk/bidi';
      BidiModule
   ]
 })
-export class CustomMaterialModule {}
+export class CustomMateriacustomersdule {}
 ```
 
-Any library or app using these components [in their templates] simply imports the **CustomMaterialModule**. When additional components are needed, only this **`CustomMaterialModule`** will be modified to add the required imports and exports.
+Any library or app using these components [in their templates] simply imports the **CustomMateriacustomersdule**. When additional components are needed, only this **`CustomMateriacustomersdule`** will be modified to add the required imports and exports.
 
 <br/>
 
@@ -728,7 +729,12 @@ export { HttpMockBackend } from './src/http-mock-backend';
 
 ### Library Type: Core Library
 
-This is special library under `/libs/common/core` that contains global services and utilities that should be imported by the application only. Only the followings types of (global, not feature-specific) components should be published with `core`:
+This is special library under `/libs/common/core` that contains global services and utilities that should be imported by the application only. 
+
+*  Other libraries should NOT import the `core` lib.
+*  There should never be more than one `core` library in a mono-repo workspace. 
+
+Only the followings types of (global, not feature-specific) components should be published with `core`:
 
 * Pipes        
 * Validators   
@@ -754,8 +760,7 @@ This is special library under `/libs/common/core` that contains global services 
               index.ts
 ```
 
->  Other libraries should NOT import the `core` lib.
-
+>  This is a special library intended to manage special services.
 
 <br/>
 
@@ -1093,7 +1098,7 @@ Look for opportunities to extract presentational components that can be reused i
 * log book
 * user
 * employee
-* flight
+* purchases
 * part/material
 
 Ask yourself (and talk to your team leads): 
@@ -1138,7 +1143,7 @@ Look for opportunities to create reusable data-access libraries. In particular, 
 * log book
 * user
 * employee
-* flight
+* purchases
 * part/material
 
 Writing generic data-access libraries is challenging. See `aircraft/data-access` as an example example. See `apps/playground` to see how it can be used.
@@ -1223,7 +1228,7 @@ You should seriously consider creating a shared library if you are dealing with 
 * log book
 * user
 * employee
-* flight
+* purchases
 * part/material
 
 >  Note: shared libraries require more tests and better documentation. 
