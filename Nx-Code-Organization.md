@@ -27,6 +27,7 @@ This document codifies heuristics, best-practices, naming conventions, and tooli
         - [Example Module](#example-data-access-library-module)
       * [4) Utility/Services Library](#library-type-utilityservices-library)
         - [Public API](#example---utility-library-index-file-aka-barrel)
+      * [5) Core Library]()
     * [Lazy Loading Libraries](#lazy-loading-libraries)
     * [Library Documentation](#documentation)
       - [Documenting Libraries](#documenting-libraries)
@@ -150,7 +151,20 @@ Nx Workspace File Structure
           lib/
             flight-data-access.module.ts
 
-    common/                               <---  grouping folder only 
+    common/                          <---  grouping folder only 
+        core/                        <-- loaded at app bootstrap (consider root providers), global, 
+           src/                          single-import only by apps
+              lib/                           
+                auth/
+                feature-flag/
+                guards/                <-- global guards; not guards used in lazy loaded routes
+                interceptors/
+                pipes/          
+                validators/ 
+                directives/          
+              common-core.module.ts   <-- registers providers useful for single module import
+              index.ts
+
       testing/
         src/
           index.ts
@@ -391,8 +405,7 @@ Project names & all file names should be lowercase with hyphens instead of under
 * **UI library**: ui or ui-* (e.g., ui-buttons)
 * **Data-access library**.  data-access, or data-access-*, services-*  (e.g., aircraft/data-access)
 * **Utility library**: utilities, utilities-*, utils-*,  (e.g., utilities-testing)
-* **Feature library**:  any feature name EXCEPT ui, data-access, common, utils
-
+* **Feature library**:  any feature name EXCEPT ui, data-access, common, utils, or core
 
 Some shared libraries are used across most applications (e.g., `common/ui`), they are domain agnostic. Some are only used in a few application (e.g., `flight/data-access`)--they are domain-specific.
 
@@ -653,7 +666,7 @@ Any library or app using these components [in their templates] simply imports th
 
 ### Library Type: Data-Access Library
 
-Data-access libraries may contain NgRx state management features and REST or webSocket services that function as client-side delegate layers to server tier APIs.
+Data-access libraries contain REST or webSocket services that function as client-side delegate layers to server tier APIs. Teams can decide to manage NgRx state and features with source contained with the `data-access` library or the `state` library.
 
 **Name Conventions **: data-access or data-access-*.
 
@@ -712,6 +725,22 @@ export { HttpMockBackend } from './src/http-mock-backend';
 ```
 
 <br/>
+
+### Library Type: Core Library
+
+This is special library under `/libs/common/core` that contains global services and utilities that should be imported by the application only. Only the followings types of (global, not feature-specific) components should be published with `core`:
+
+* Pipes        
+* Validators   
+* Interceptors 
+* Guards & Resolvers
+
+
+>  Other libraries should NOT import the `core` lib.
+
+
+<br/>
+
 
 ---
 
