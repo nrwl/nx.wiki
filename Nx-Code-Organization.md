@@ -734,6 +734,25 @@ This is special library under `/libs/common/core` that contains global services 
 * Validators   
 * Interceptors 
 * Guards & Resolvers
+* Feature-Flags
+* Auth
+* Directives
+
+```console
+    common/                          <---  grouping folder only 
+        core/                        <-- loaded at app bootstrap (consider root providers), global, 
+           src/                          single-import only by apps
+              lib/                           
+                auth/
+                feature-flag/
+                guards/                <-- global guards; not guards used in lazy loaded routes
+                interceptors/
+                pipes/          
+                validators/ 
+                directives/          
+              common-core.module.ts   <-- registers providers useful for single module import
+              index.ts
+``
 
 
 >  Other libraries should NOT import the `core` lib.
