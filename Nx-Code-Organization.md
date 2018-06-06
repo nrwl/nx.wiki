@@ -752,8 +752,7 @@ This is special library under `/libs/common/core` that contains global services 
                 directives/          
               common-core.module.ts   <-- registers providers useful for single module import
               index.ts
-``
-
+```
 
 >  Other libraries should NOT import the `core` lib.
 
