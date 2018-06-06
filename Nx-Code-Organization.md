@@ -27,7 +27,7 @@ This document codifies heuristics, best-practices, naming conventions, and tooli
         - [Example Module](#example-data-access-library-module)
       * [4) Utility/Services Library](#library-type-utilityservices-library)
         - [Public API](#example---utility-library-index-file-aka-barrel)
-      * [5) Core Library]()
+      * [5) Core Library](#library-type-core-library)
     * [Lazy Loading Libraries](#lazy-loading-libraries)
     * [Library Documentation](#documentation)
       - [Documenting Libraries](#documenting-libraries)
