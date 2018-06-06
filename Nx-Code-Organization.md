@@ -207,6 +207,7 @@ Consider the **NgModule** in the `lmo/work/` library:
 Apps configure dependency injection and wire up libraries by using the router. They should not contain any components, services, or business logic. Libraries contain all of these. 
 
 *  All `.forRoot` calls should be in `apps`. 
+*  Imports for `common/core/common-core.module.ts` should be in `apps`.
 *  All `.forFeature` calls should be in `libs`. 
 
 An example of an app module:
@@ -760,7 +761,7 @@ Libraries have CodeOwners, Dependencies, and Dependency constraints.
 2) The visualization of Library Dependency graphs can be easily, dynamically generated using:
 
 ```console
-npm dep-graph
+npm run dep-graph
 ```
 
 ![DepGraph](https://nrwl.io/content/nx/images/dep-graph.png)
