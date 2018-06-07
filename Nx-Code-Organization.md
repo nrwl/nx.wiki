@@ -914,10 +914,10 @@ These constraints are enforced statically:
 To make constraints are defined and satisfied you need to provisions tags when creating new libs:
 
 ```
-ng g lib shell       --directory=reports   --tags=reporting, main
-ng g lib state       --directory=reports   --tags=reporting, ngrx, data-access
-ng g lib data-access --directory=reports   --tags=reporting, data-access
-ng g lib components  --directory=common-ui --tags=shared, components
+ng g lib shell       --directory=reports   --tags=feature,main
+ng g lib state       --directory=reports   --tags=feature,ngrx
+ng g lib data-access --directory=reports   --tags=feature,data-access
+ng g lib ui          --directory=common    --tags=shared,ui
 ```
 
 Note, you can also modify the tags in .angular-cli.json after the fact, like this:
@@ -928,14 +928,14 @@ Note, you can also modify the tags in .angular-cli.json after the fact, like thi
   "root": "libs/reports/data-access/src",
   "test": "../../../../test.js",
   "appRoot": "",
-  "tags": ["reporting", "data-access"] <--- change here
+  "tags": ["feature", "data-access"] <--- change here
 },
 {
-  "name": "common-ui/components",
-  "root": "libs/common-ui/components/src",
+  "name": "common/ui",
+  "root": "libs/common/ui/src",
   "test": "../../../../test.js",
   "appRoot": "",
-  "tags": ["shared", "components"] <--- change here
+  "tags": ["shared", "ui"] <--- change here
 }
 ```
 
@@ -949,21 +949,21 @@ Once tags have associated with each library, tsLint rules can be defined to conf
   {
     "allow": [],
     "depConstraints": [
+       { 
+          "sourceTag": "feature", 
+          "onlyDependOnLibsWithTags": ["*" ] 
+       },
        {  
           "sourceTag": "shared", 
           "onlyDependOnLibsWithTags": ["shared"]
        },
        { 
-          "sourceTag": "reporting", 
-          "onlyDependOnLibsWithTags": ["shared", "reporting" ] 
-       },
-       { 
           "sourceTag": "ngrx", 
-          "onlyDependOnLibsWithTags": ["utils", "data-access" ] 
+          "onlyDependOnLibsWithTags": ["utils", "data-access", "core" ] 
        },
        { 
-          "sourceTag": "client", 
-          "onlyDependOnLibsWithTags": ["shared", "client" ] 
+          "sourceTag": "ui", 
+          "onlyDependOnLibsWithTags": ["utils", "core" ] 
        },
        { 
           "sourceTag": "*", 
@@ -1170,7 +1170,7 @@ ng g lib dashboard --lazy
 The library will be created and configured properly (all the tags will be set correctly). By default the directory indicates the app name, but we can pass it separately, like this:
 
 ```console
-ng g lib dashboard --directory=reporting --lazy --tags=reports,dashboard
+ng g lib dashboard --directory=reporting --lazy --tags=reports,feature
 ```
 
 #### 2) How to create a UI Library
@@ -1184,7 +1184,7 @@ ng g lib ui --directory=reporting --tags=reports,ui
 Or you can create a new common ui library by running:
 
 ```console
-ng g lib ui --directory=common --tags=common,ui
+ng g lib ui --directory=common --tags=shared,ui
 ```
 
 #### 3) How to create a Data-Access Library
