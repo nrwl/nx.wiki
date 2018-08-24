@@ -1,5 +1,5 @@
 ## Documentation
-These are the frequently asked question that may help you to diagnose and find the answer to a problem or an error you have. Please make sure to read [the documentation accessible here](https://nrwl.io/nx).
+These are the frequently asked questions that may help you to diagnose and find the answer to a problem or an error you have. Please make sure to read [the documentation accessible here](https://nrwl.io/nx).
 
 * [Free Nx Workspace course](https://angularplaybook.com/p/nx-workspaces)
 * [Getting Started](https://nrwl.io/nx/guide-getting-started)
