@@ -16,7 +16,7 @@ Nx is heavily using the AngularCLI under the hood, please make sure to [check th
 
 ### How to set default options for a specific schematic?
 In the Nx Workspace, all the command executed are intercepted by Nx then passed down to the AngularCLI. The schematics called by the generate command are handled by Nx then by AngularCLI.
-Meaning that if you want to set some default configuration for a specific schematic, you will need to address it on the Nx context, not the AngularCLI one.
+Meaning that if you want to set a default configuration for a specific schematic, you will need to address it on the Nx context, not the AngularCLI one.
 
 _**Notice**: Nx is using the same interface for the schematic options as the AngularCLI, [make sure to take a look](https://github.com/angular/angular-cli/wiki/angular-workspace)._
 
