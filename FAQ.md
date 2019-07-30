@@ -30,7 +30,7 @@ Will update the `angular.json` of your project like this:
 ```javascript
 // angular.json
 "schematics": {
-  "@nrwl/schematics:component": {
+  "@nrwl/angular:component": {
     "styleext": "scss"
   }
 },
