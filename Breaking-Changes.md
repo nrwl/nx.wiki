@@ -53,6 +53,6 @@ We consider a change non-breaking if the developer has to do nothing after upgra
 When we add new packages or commands, we treat them as experimental for 6 months. We can make breaking changes in those packages.
 
 
-## We try out best
+## We try our best
 
 Many of us work with large Nx workspaces that has been around for years. Since we have to keep them up to date, we try to make the upgrade progress as painless as we can. 
