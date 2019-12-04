@@ -39,7 +39,7 @@ We use semantic versioning.
 
 ### Third-Party Libraries
 
-Most of the time we don't depend on a particular version of a third-party library. So if an Nx upgrade broke you by say bumping up the version of React, you can always change it back. This doesn't always work, and we are mindful of that.
+Most of the time we don't depend on a particular version of a third-party library. So if an Nx upgrade broke you by say bumping up the version of React, you can always change it back. This doesn't always work, and we are mindful of that. One of the main culprits here is TypeScript. If you use `strict: true`, then any major upgrade of Nx is likely to result in new compiler errors in your workspace. They are usually easy to fix, but it's something you should be mindful of.
 
 
 
@@ -47,3 +47,12 @@ Most of the time we don't depend on a particular version of a third-party librar
 
 We consider a change non-breaking if the developer has to do nothing after upgrading. This can be achieved in two ways: by keeping the API exactly the same or by providing an automatic migration for your workspace. We also do our best by providing migrations that help you upgrade from one major version to another one.
 
+
+## Experimental
+
+When we add new packages or commands, we treat them as experimental for 6 months. We can make breaking changes in those packages.
+
+
+## We try out best
+
+Many of us work with large Nx workspaces that has been around for years. Since we have to keep them up to date, we try to make the upgrade progress as painless as we can. 
